@@ -1,5 +1,5 @@
 # Singh_Deepshikha_002747425
-Add about the project
+
 Created Employee Profile System for Human Resource Officer to perform operations using Swing Application :
  - Create Employee Data : 
        User will enter different fields like Name, Age, ID, Contact Info etc. and Save the entries.
