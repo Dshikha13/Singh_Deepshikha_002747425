@@ -33,7 +33,6 @@ public class MainEmployee extends javax.swing.JFrame {
         jPanel1 = new javax.swing.JPanel();
         createButton = new javax.swing.JButton();
         readButton = new javax.swing.JButton();
-        updateButton = new javax.swing.JButton();
         deleteButton = new javax.swing.JButton();
         jPanel2 = new javax.swing.JPanel();
         jLabel1 = new javax.swing.JLabel();
@@ -43,7 +42,7 @@ public class MainEmployee extends javax.swing.JFrame {
         jPanel1.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
 
         createButton.setFont(new java.awt.Font("AppleGothic", 1, 12)); // NOI18N
-        createButton.setText("Create");
+        createButton.setText("Create Emp Details");
         createButton.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 createButtonActionPerformed(evt);
@@ -51,18 +50,15 @@ public class MainEmployee extends javax.swing.JFrame {
         });
 
         readButton.setFont(new java.awt.Font("AppleGothic", 1, 12)); // NOI18N
-        readButton.setText("Read");
+        readButton.setText("Read Emp Details");
         readButton.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 readButtonActionPerformed(evt);
             }
         });
 
-        updateButton.setFont(new java.awt.Font("AppleGothic", 1, 12)); // NOI18N
-        updateButton.setText("Update");
-
         deleteButton.setFont(new java.awt.Font("AppleGothic", 1, 12)); // NOI18N
-        deleteButton.setText("Delete");
+        deleteButton.setText("Delete Emp Details");
         deleteButton.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 deleteButtonActionPerformed(evt);
@@ -77,7 +73,6 @@ public class MainEmployee extends javax.swing.JFrame {
                 .addContainerGap()
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                     .addComponent(createButton, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                    .addComponent(updateButton, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(deleteButton, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                     .addComponent(readButton, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
@@ -87,13 +82,11 @@ public class MainEmployee extends javax.swing.JFrame {
             .addGroup(jPanel1Layout.createSequentialGroup()
                 .addGap(102, 102, 102)
                 .addComponent(createButton)
-                .addGap(28, 28, 28)
+                .addGap(32, 32, 32)
                 .addComponent(readButton)
-                .addGap(29, 29, 29)
-                .addComponent(updateButton)
-                .addGap(28, 28, 28)
+                .addGap(32, 32, 32)
                 .addComponent(deleteButton)
-                .addContainerGap(387, Short.MAX_VALUE))
+                .addContainerGap(429, Short.MAX_VALUE))
         );
 
         splitPane.setLeftComponent(jPanel1);
@@ -101,7 +94,8 @@ public class MainEmployee extends javax.swing.JFrame {
         jPanel2.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
 
         jLabel1.setFont(new java.awt.Font("Apple LiGothic", 1, 24)); // NOI18N
-        jLabel1.setText("Employee Profile System");
+        jLabel1.setText("       Employee Profile System");
+        jLabel1.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
 
         javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
         jPanel2.setLayout(jPanel2Layout);
@@ -110,14 +104,14 @@ public class MainEmployee extends javax.swing.JFrame {
             .addGroup(jPanel2Layout.createSequentialGroup()
                 .addGap(141, 141, 141)
                 .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 312, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(820, Short.MAX_VALUE))
+                .addContainerGap(796, Short.MAX_VALUE))
         );
         jPanel2Layout.setVerticalGroup(
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel2Layout.createSequentialGroup()
                 .addContainerGap()
                 .addComponent(jLabel1)
-                .addContainerGap(628, Short.MAX_VALUE))
+                .addContainerGap(626, Short.MAX_VALUE))
         );
 
         splitPane.setRightComponent(jPanel2);
@@ -135,7 +129,7 @@ public class MainEmployee extends javax.swing.JFrame {
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(splitPane, javax.swing.GroupLayout.DEFAULT_SIZE, 660, Short.MAX_VALUE)
+                .addComponent(splitPane)
                 .addContainerGap())
         );
 
@@ -203,6 +197,5 @@ public class MainEmployee extends javax.swing.JFrame {
     private javax.swing.JPanel jPanel2;
     private javax.swing.JButton readButton;
     private javax.swing.JSplitPane splitPane;
-    private javax.swing.JButton updateButton;
     // End of variables declaration//GEN-END:variables
 }

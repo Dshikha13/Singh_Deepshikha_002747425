@@ -38,6 +38,10 @@ public class EmpHistory {
         emphistory.remove(e);
        
     }
+    
+    public void updateentry (int index,Employee e){
+        emphistory.set(index,e);
+    }
    
 }
     

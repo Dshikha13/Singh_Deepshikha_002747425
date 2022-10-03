@@ -94,9 +94,9 @@ public class ReadEmp extends javax.swing.JPanel {
         lblImage1 = new javax.swing.JLabel();
         viewstartText = new javax.swing.JTextField();
         lblTeaminfo1 = new javax.swing.JLabel();
-        viewButton = new javax.swing.JButton();
         jLabel2 = new javax.swing.JLabel();
         searchText = new javax.swing.JTextField();
+        updateButton = new javax.swing.JButton();
 
         lblPhone.setText("Phone No -");
 
@@ -129,7 +129,8 @@ public class ReadEmp extends javax.swing.JPanel {
         setForeground(new java.awt.Color(255, 51, 51));
 
         jLabel1.setFont(new java.awt.Font("Apple LiGothic", 0, 24)); // NOI18N
-        jLabel1.setText("View Employee Profile");
+        jLabel1.setText("    View Employee Profile");
+        jLabel1.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
 
         profileTable.setFont(new java.awt.Font("AppleGothic", 1, 12)); // NOI18N
         profileTable.setModel(new javax.swing.table.DefaultTableModel(
@@ -174,8 +175,8 @@ public class ReadEmp extends javax.swing.JPanel {
         lblLevel1.setFont(new java.awt.Font("AppleGothic", 1, 12)); // NOI18N
         lblLevel1.setText("Level:");
 
-        viewnameText.setFont(new java.awt.Font("sansserif", 1, 18)); // NOI18N
-        viewnameText.setForeground(new java.awt.Color(0, 153, 153));
+        viewnameText.setFont(new java.awt.Font("sansserif", 0, 12)); // NOI18N
+        viewnameText.setToolTipText("");
         viewnameText.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
                 viewnameTextKeyReleased(evt);
@@ -206,14 +207,6 @@ public class ReadEmp extends javax.swing.JPanel {
         lblTeaminfo1.setFont(new java.awt.Font("AppleGothic", 1, 12)); // NOI18N
         lblTeaminfo1.setText("Team Info:");
 
-        viewButton.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
-        viewButton.setText("View Emp Details");
-        viewButton.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                viewButtonActionPerformed(evt);
-            }
-        });
-
         jLabel2.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
         jLabel2.setText("Search Employee Details -");
 
@@ -225,6 +218,14 @@ public class ReadEmp extends javax.swing.JPanel {
         searchText.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
                 searchTextKeyReleased(evt);
+            }
+        });
+
+        updateButton.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
+        updateButton.setText("Update Emp Details");
+        updateButton.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                updateButtonActionPerformed(evt);
             }
         });
 
@@ -281,9 +282,9 @@ public class ReadEmp extends javax.swing.JPanel {
                 .addComponent(jLabel2)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(searchText, javax.swing.GroupLayout.PREFERRED_SIZE, 142, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(305, 305, 305)
-                .addComponent(viewButton)
-                .addContainerGap(388, Short.MAX_VALUE))
+                .addGap(401, 401, 401)
+                .addComponent(updateButton)
+                .addContainerGap(278, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -296,16 +297,16 @@ public class ReadEmp extends javax.swing.JPanel {
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel2)
                     .addComponent(searchText, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(viewButton))
+                    .addComponent(updateButton))
                 .addGap(34, 34, 34)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(lblName1)
-                    .addComponent(viewnameText, javax.swing.GroupLayout.PREFERRED_SIZE, 20, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                    .addComponent(viewnameText, javax.swing.GroupLayout.PREFERRED_SIZE, 26, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(lblID1)
                     .addComponent(viewidText, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 13, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 11, Short.MAX_VALUE)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(lblAge1)
                     .addComponent(viewageText, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
@@ -352,29 +353,6 @@ public class ReadEmp extends javax.swing.JPanel {
     private void viewlevelTextActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_viewlevelTextActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_viewlevelTextActionPerformed
-
-    private void viewButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_viewButtonActionPerformed
-        // TODO view employee details operation:
-        int selectedrowIndex = profileTable.getSelectedRow();
-        if(selectedrowIndex<0)
-        {
-            JOptionPane.showMessageDialog(this, "Kindly select the item to view");
-            return;
-        }
-        DefaultTableModel empmodel = (DefaultTableModel) profileTable.getModel();
-        Employee selectedEmp = (Employee)empmodel.getValueAt(selectedrowIndex, 0); 
-        viewnameText.setText(String.valueOf(selectedEmp.getName()));
-        viewidText.setText(String.valueOf(selectedEmp.getEmployeeId()));
-        viewphoneText.setText(String.valueOf(selectedEmp.getCellPhone()));
-        viewpositionText.setText(String.valueOf(selectedEmp.getPositionTitle()));
-        viewstartText.setText(String.valueOf(selectedEmp.getStartDate()));
-        viewlevelText.setText(String.valueOf(selectedEmp.getLevel()));    
-        viewemailText.setText(String.valueOf(selectedEmp.getEmailAddress()));
-        viewteaminfoText.setText(String.valueOf(selectedEmp.getTeamInfo()));
-        viewgenderText.setText(String.valueOf(selectedEmp.getGender()));
-        viewageText.setText(String.valueOf(selectedEmp.getAge()));
-        
-    }//GEN-LAST:event_viewButtonActionPerformed
 
 
            //lblView.setIcon(model.getValueAt(tblProfiles., WIDTH);
@@ -428,6 +406,28 @@ public class ReadEmp extends javax.swing.JPanel {
        
     }//GEN-LAST:event_viewidTextKeyReleased
 
+    private void updateButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_updateButtonActionPerformed
+        // TODO add your handling code here:
+        int selectedRow = profileTable.getSelectedRow();
+        if(selectedRow < 0) {
+            JOptionPane.showMessageDialog(this, "Please select a row to view");
+        }
+        Employee empRow = (Employee)empmodel.getValueAt(selectedRow, 0);
+        empRow.setName(viewnameText.getText());
+        empRow.setEmployeeId(viewidText.getText());
+        empRow.setAge(viewageText.getText());
+        empRow.setGender(viewgenderText.getText());
+        empRow.setStartDate(viewstartText.getText());
+        empRow.setLevel(viewlevelText.getText());
+        empRow.setTeamInfo(viewteaminfoText.getText());
+        empRow.setPositionTitle(viewpositionText.getText());
+        empRow.setCellPhone(viewphoneText.getText());
+        empRow.setEmailAddress(viewemailText.getText());
+        JOptionPane.showMessageDialog(this, "Employee Details Updated" );
+        emphistory.updateentry(selectedRow, empRow);
+        showTable();
+    }//GEN-LAST:event_updateButtonActionPerformed
+
    
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JTextField ageText;
@@ -470,7 +470,7 @@ public class ReadEmp extends javax.swing.JPanel {
     private javax.swing.JTextField searchText;
     private javax.swing.JTextField startdateText;
     private javax.swing.JTextField teaminfoText;
-    private javax.swing.JButton viewButton;
+    private javax.swing.JButton updateButton;
     private javax.swing.JTextField viewageText;
     private javax.swing.JTextField viewemailText;
     private javax.swing.JTextField viewgenderText;
