@@ -4,11 +4,14 @@
  */
 package ui;
 
+import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableModel;
 import javax.swing.table.TableRowSorter;
 import model.EmpHistory;
 import model.Employee;
+import javax.swing.RowFilter;
+
 
 /**
  *
@@ -26,7 +29,7 @@ public class ReadEmp extends javax.swing.JPanel {
     public ReadEmp(EmpHistory emphistory) 
     {
         initComponents();
-        initComponents();
+        
         this.emphistory = emphistory;
         showTable();
         sorter = new TableRowSorter<TableModel>(empmodel);
@@ -71,27 +74,29 @@ public class ReadEmp extends javax.swing.JPanel {
         profileTable = new javax.swing.JTable();
         lblName1 = new javax.swing.JLabel();
         lblID1 = new javax.swing.JLabel();
-        levelText1 = new javax.swing.JTextField();
+        viewlevelText = new javax.swing.JTextField();
         lblAge1 = new javax.swing.JLabel();
-        teaminfoText1 = new javax.swing.JTextField();
+        viewteaminfoText = new javax.swing.JTextField();
         lblGender1 = new javax.swing.JLabel();
-        positionText1 = new javax.swing.JTextField();
+        viewpositionText = new javax.swing.JTextField();
         lblStartDate1 = new javax.swing.JLabel();
-        phoneText1 = new javax.swing.JTextField();
+        viewphoneText = new javax.swing.JTextField();
         lblLevel1 = new javax.swing.JLabel();
-        nameText1 = new javax.swing.JTextField();
-        emailText1 = new javax.swing.JTextField();
+        viewnameText = new javax.swing.JTextField();
+        viewemailText = new javax.swing.JTextField();
         lblPosition1 = new javax.swing.JLabel();
         lblContact1 = new javax.swing.JLabel();
-        idText1 = new javax.swing.JTextField();
+        viewidText = new javax.swing.JTextField();
         lblPhone1 = new javax.swing.JLabel();
-        ageText1 = new javax.swing.JTextField();
+        viewageText = new javax.swing.JTextField();
         lblEmail1 = new javax.swing.JLabel();
-        genderText1 = new javax.swing.JTextField();
+        viewgenderText = new javax.swing.JTextField();
         lblImage1 = new javax.swing.JLabel();
-        startdateText1 = new javax.swing.JTextField();
+        viewstartText = new javax.swing.JTextField();
         lblTeaminfo1 = new javax.swing.JLabel();
-        jButton2 = new javax.swing.JButton();
+        viewButton = new javax.swing.JButton();
+        jLabel2 = new javax.swing.JLabel();
+        searchText = new javax.swing.JTextField();
 
         lblPhone.setText("Phone No -");
 
@@ -120,9 +125,13 @@ public class ReadEmp extends javax.swing.JPanel {
 
         lblContact.setText("Contact Info :");
 
-        jLabel1.setFont(new java.awt.Font("sansserif", 0, 18)); // NOI18N
+        setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        setForeground(new java.awt.Color(255, 51, 51));
+
+        jLabel1.setFont(new java.awt.Font("Apple LiGothic", 0, 24)); // NOI18N
         jLabel1.setText("View Employee Profile");
 
+        profileTable.setFont(new java.awt.Font("AppleGothic", 1, 12)); // NOI18N
         profileTable.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null, null, null, null, null, null, null, null, null},
@@ -134,40 +143,90 @@ public class ReadEmp extends javax.swing.JPanel {
                 "Emp Name", "Emp ID", "Emp Age", "Emp Gender", "Emp StartDate", "Emp Level", "Emp TeamInfo", "Emp PositionInfo", "Emp Phoneno", "Emp EmailAddress"
             }
         ));
+        profileTable.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                profileTableMouseClicked(evt);
+            }
+        });
         jScrollPane1.setViewportView(profileTable);
 
+        lblName1.setFont(new java.awt.Font("AppleGothic", 1, 12)); // NOI18N
         lblName1.setText("Emp Name:");
 
+        lblID1.setFont(new java.awt.Font("AppleGothic", 1, 12)); // NOI18N
         lblID1.setText("Emp ID:");
 
-        levelText1.addActionListener(new java.awt.event.ActionListener() {
+        viewlevelText.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                levelText1ActionPerformed(evt);
+                viewlevelTextActionPerformed(evt);
             }
         });
 
+        lblAge1.setFont(new java.awt.Font("AppleGothic", 1, 12)); // NOI18N
         lblAge1.setText("Emp Age:");
 
+        lblGender1.setFont(new java.awt.Font("AppleGothic", 1, 12)); // NOI18N
         lblGender1.setText("Emp Gender:");
 
+        lblStartDate1.setFont(new java.awt.Font("AppleGothic", 1, 12)); // NOI18N
         lblStartDate1.setText("Start Date:");
 
+        lblLevel1.setFont(new java.awt.Font("AppleGothic", 1, 12)); // NOI18N
         lblLevel1.setText("Level:");
 
+        viewnameText.setFont(new java.awt.Font("sansserif", 1, 18)); // NOI18N
+        viewnameText.setForeground(new java.awt.Color(0, 153, 153));
+        viewnameText.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyReleased(java.awt.event.KeyEvent evt) {
+                viewnameTextKeyReleased(evt);
+            }
+        });
+
+        lblPosition1.setFont(new java.awt.Font("AppleGothic", 1, 12)); // NOI18N
         lblPosition1.setText("Position Title:");
 
+        lblContact1.setFont(new java.awt.Font("AppleGothic", 1, 12)); // NOI18N
         lblContact1.setText("Contact Info :");
 
+        viewidText.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyReleased(java.awt.event.KeyEvent evt) {
+                viewidTextKeyReleased(evt);
+            }
+        });
+
+        lblPhone1.setFont(new java.awt.Font("AppleGothic", 1, 12)); // NOI18N
         lblPhone1.setText("Phone No -");
 
+        lblEmail1.setFont(new java.awt.Font("AppleGothic", 1, 12)); // NOI18N
         lblEmail1.setText("Email Address -");
 
+        lblImage1.setFont(new java.awt.Font("AppleGothic", 1, 12)); // NOI18N
         lblImage1.setText("Emp Image :");
 
+        lblTeaminfo1.setFont(new java.awt.Font("AppleGothic", 1, 12)); // NOI18N
         lblTeaminfo1.setText("Team Info:");
 
-        jButton2.setFont(new java.awt.Font("sansserif", 1, 12)); // NOI18N
-        jButton2.setText("Delete Emp Details");
+        viewButton.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
+        viewButton.setText("View Emp Details");
+        viewButton.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                viewButtonActionPerformed(evt);
+            }
+        });
+
+        jLabel2.setFont(new java.awt.Font("Arial", 1, 12)); // NOI18N
+        jLabel2.setText("Search Employee Details -");
+
+        searchText.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                searchTextActionPerformed(evt);
+            }
+        });
+        searchText.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyReleased(java.awt.event.KeyEvent evt) {
+                searchTextKeyReleased(evt);
+            }
+        });
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
         this.setLayout(layout);
@@ -181,56 +240,50 @@ public class ReadEmp extends javax.swing.JPanel {
                     .addGroup(layout.createSequentialGroup()
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addGroup(layout.createSequentialGroup()
-                                .addGap(188, 188, 188)
-                                .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 270, javax.swing.GroupLayout.PREFERRED_SIZE))
-                            .addGroup(layout.createSequentialGroup()
                                 .addGap(264, 264, 264)
                                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addGroup(layout.createSequentialGroup()
-                                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                            .addComponent(lblStartDate1, javax.swing.GroupLayout.PREFERRED_SIZE, 77, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                            .addComponent(lblLevel1, javax.swing.GroupLayout.PREFERRED_SIZE, 77, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                            .addComponent(lblTeaminfo1))
-                                        .addGap(129, 129, 129))
+                                    .addComponent(lblID1, javax.swing.GroupLayout.PREFERRED_SIZE, 68, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(lblName1)
+                                    .addComponent(lblAge1)
+                                    .addComponent(lblGender1)
+                                    .addComponent(lblStartDate1, javax.swing.GroupLayout.PREFERRED_SIZE, 77, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(lblLevel1, javax.swing.GroupLayout.PREFERRED_SIZE, 77, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(lblTeaminfo1)
+                                    .addComponent(lblPosition1)
                                     .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                                        .addGroup(layout.createSequentialGroup()
-                                            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                                                    .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                                        .addComponent(lblID1, javax.swing.GroupLayout.PREFERRED_SIZE, 68, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                                        .addComponent(lblName1)
-                                                        .addComponent(lblAge1)
-                                                        .addComponent(lblGender1)
-                                                        .addComponent(lblImage1))
-                                                    .addGroup(layout.createSequentialGroup()
-                                                        .addComponent(lblPosition1)
-                                                        .addGap(1, 1, 1)))
-                                                .addComponent(lblContact1))
-                                            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED))
                                         .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
                                             .addGap(29, 29, 29)
                                             .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                                                 .addComponent(lblEmail1)
-                                                .addComponent(lblPhone1, javax.swing.GroupLayout.PREFERRED_SIZE, 94, javax.swing.GroupLayout.PREFERRED_SIZE))
-                                            .addGap(83, 83, 83))))
+                                                .addComponent(lblPhone1, javax.swing.GroupLayout.PREFERRED_SIZE, 94, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                                        .addComponent(lblImage1)
+                                        .addComponent(lblContact1)))
+                                .addGap(37, 37, 37)
                                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                    .addComponent(positionText1, javax.swing.GroupLayout.PREFERRED_SIZE, 126, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(viewphoneText, javax.swing.GroupLayout.PREFERRED_SIZE, 126, javax.swing.GroupLayout.PREFERRED_SIZE)
                                     .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                                        .addComponent(nameText1)
-                                        .addComponent(idText1)
-                                        .addComponent(ageText1)
-                                        .addComponent(genderText1)
-                                        .addComponent(startdateText1)
-                                        .addComponent(levelText1)
-                                        .addComponent(teaminfoText1)
-                                        .addComponent(phoneText1)
-                                        .addComponent(emailText1, javax.swing.GroupLayout.PREFERRED_SIZE, 126, javax.swing.GroupLayout.PREFERRED_SIZE)))))
-                        .addGap(0, 578, Short.MAX_VALUE)))
+                                        .addComponent(viewpositionText, javax.swing.GroupLayout.DEFAULT_SIZE, 126, Short.MAX_VALUE)
+                                        .addComponent(viewnameText)
+                                        .addComponent(viewidText)
+                                        .addComponent(viewageText)
+                                        .addComponent(viewgenderText)
+                                        .addComponent(viewstartText)
+                                        .addComponent(viewlevelText)
+                                        .addComponent(viewteaminfoText)
+                                        .addComponent(viewemailText, javax.swing.GroupLayout.DEFAULT_SIZE, 126, Short.MAX_VALUE))))
+                            .addGroup(layout.createSequentialGroup()
+                                .addGap(188, 188, 188)
+                                .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 270, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addGap(0, 0, Short.MAX_VALUE)))
                 .addContainerGap())
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                .addGap(0, 0, Short.MAX_VALUE)
-                .addComponent(jButton2)
-                .addGap(313, 313, 313))
+            .addGroup(layout.createSequentialGroup()
+                .addGap(57, 57, 57)
+                .addComponent(jLabel2)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(searchText, javax.swing.GroupLayout.PREFERRED_SIZE, 142, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(305, 305, 305)
+                .addComponent(viewButton)
+                .addContainerGap(388, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -238,75 +291,151 @@ public class ReadEmp extends javax.swing.JPanel {
                 .addContainerGap()
                 .addComponent(jLabel1)
                 .addGap(18, 18, 18)
-                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 64, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(18, 18, 18)
-                .addComponent(jButton2)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 76, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel2)
+                    .addComponent(searchText, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(viewButton))
                 .addGap(34, 34, 34)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(lblName1)
-                    .addComponent(nameText1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(viewnameText, javax.swing.GroupLayout.PREFERRED_SIZE, 20, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(lblID1)
-                    .addComponent(idText1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                    .addComponent(viewidText, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 13, Short.MAX_VALUE)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(lblAge1)
-                    .addComponent(ageText1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(viewageText, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(layout.createSequentialGroup()
-                        .addComponent(genderText1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(viewgenderText, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(12, 12, 12)
-                        .addComponent(startdateText1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(levelText1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                        .addComponent(teaminfoText1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                        .addComponent(positionText1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addComponent(viewstartText, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addGroup(layout.createSequentialGroup()
                         .addComponent(lblGender1)
                         .addGap(18, 18, 18)
-                        .addComponent(lblStartDate1)
-                        .addGap(18, 18, 18)
+                        .addComponent(lblStartDate1)))
+                .addGap(18, 18, 18)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(layout.createSequentialGroup()
                         .addComponent(lblLevel1)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                         .addComponent(lblTeaminfo1)
-                        .addGap(18, 18, 18)
+                        .addGap(17, 17, 17)
                         .addComponent(lblPosition1)
-                        .addGap(11, 11, 11)
-                        .addComponent(lblContact1)
-                        .addGap(18, 18, 18)
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(phoneText1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(lblPhone1))))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addComponent(lblContact1))
+                    .addGroup(layout.createSequentialGroup()
+                        .addComponent(viewlevelText, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addComponent(viewteaminfoText, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addComponent(viewpositionText, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addGap(18, 18, 18)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(lblPhone1)
+                    .addComponent(viewphoneText, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(emailText1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(lblEmail1))
+                    .addComponent(lblEmail1)
+                    .addComponent(viewemailText, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(lblImage1)
-                .addContainerGap(200, Short.MAX_VALUE))
+                .addGap(182, 182, 182))
         );
     }// </editor-fold>//GEN-END:initComponents
 
-    private void levelText1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_levelText1ActionPerformed
+    private void viewlevelTextActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_viewlevelTextActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_levelText1ActionPerformed
+    }//GEN-LAST:event_viewlevelTextActionPerformed
+
+    private void viewButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_viewButtonActionPerformed
+        // TODO view employee details operation:
+        int selectedrowIndex = profileTable.getSelectedRow();
+        if(selectedrowIndex<0)
+        {
+            JOptionPane.showMessageDialog(this, "Kindly select the item to view");
+            return;
+        }
+        DefaultTableModel empmodel = (DefaultTableModel) profileTable.getModel();
+        Employee selectedEmp = (Employee)empmodel.getValueAt(selectedrowIndex, 0); 
+        viewnameText.setText(String.valueOf(selectedEmp.getName()));
+        viewidText.setText(String.valueOf(selectedEmp.getEmployeeId()));
+        viewphoneText.setText(String.valueOf(selectedEmp.getCellPhone()));
+        viewpositionText.setText(String.valueOf(selectedEmp.getPositionTitle()));
+        viewstartText.setText(String.valueOf(selectedEmp.getStartDate()));
+        viewlevelText.setText(String.valueOf(selectedEmp.getLevel()));    
+        viewemailText.setText(String.valueOf(selectedEmp.getEmailAddress()));
+        viewteaminfoText.setText(String.valueOf(selectedEmp.getTeamInfo()));
+        viewgenderText.setText(String.valueOf(selectedEmp.getGender()));
+        viewageText.setText(String.valueOf(selectedEmp.getAge()));
+        
+    }//GEN-LAST:event_viewButtonActionPerformed
+
+
+           //lblView.setIcon(model.getValueAt(tblProfiles., WIDTH);
+
+//    private void searchTextKeyReleased(java.awt.event.KeyEvent evt) 
+//    {  //TODO search for employee details
+//        String text = searchText.getText();
+//        sorter.setRowFilter(RowFilter.regexFilter(text));
+//        
+//    }
+    
+    private void searchTextActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_searchTextActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_searchTextActionPerformed
+
+    private void profileTableMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_profileTableMouseClicked
+        // TODO add your handling code here:
+        // TODO add your handling code here:
+        //set data to their textfield
+       
+        DefaultTableModel model = (DefaultTableModel)profileTable.getModel();
+        //set data to selected filed
+       
+           viewnameText.setText(model.getValueAt(profileTable.getSelectedRow(), 0).toString());
+           viewidText.setText(model.getValueAt(profileTable.getSelectedRow(), 1).toString());
+           viewageText.setText(model.getValueAt(profileTable.getSelectedRow(), 2).toString());
+           viewgenderText.setText(model.getValueAt(profileTable.getSelectedRow(), 3).toString());
+           viewstartText.setText(model.getValueAt(profileTable.getSelectedRow(), 4).toString());
+           viewlevelText.setText(model.getValueAt(profileTable.getSelectedRow(), 5).toString());
+           viewteaminfoText.setText(model.getValueAt(profileTable.getSelectedRow(), 6).toString());
+           viewpositionText.setText(model.getValueAt(profileTable.getSelectedRow(), 7).toString());
+           viewphoneText.setText(model.getValueAt(profileTable.getSelectedRow(), 8).toString());
+           viewemailText.setText(model.getValueAt(profileTable.getSelectedRow(), 9).toString());
+           //lblView.setIcon(model.getValueAt(tblProfiles., WIDTH);
+    }//GEN-LAST:event_profileTableMouseClicked
+
+    private void searchTextKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_searchTextKeyReleased
+        // TODO add your handling code here:
+        String text =  searchText.getText();
+        sorter.setRowFilter(RowFilter.regexFilter(text));
+    }//GEN-LAST:event_searchTextKeyReleased
+
+    private void viewnameTextKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_viewnameTextKeyReleased
+        // TODO Data Validation Operation:
+      
+    
+    }//GEN-LAST:event_viewnameTextKeyReleased
+
+    private void viewidTextKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_viewidTextKeyReleased
+        // TODO data validation of id:
+       
+    }//GEN-LAST:event_viewidTextKeyReleased
 
    
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JTextField ageText;
-    private javax.swing.JTextField ageText1;
     private javax.swing.JTextField emailText;
-    private javax.swing.JTextField emailText1;
     private javax.swing.JTextField genderText;
-    private javax.swing.JTextField genderText1;
     private javax.swing.JTextField idText;
-    private javax.swing.JTextField idText1;
-    private javax.swing.JButton jButton2;
     private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel jLabel2;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JLabel lblAge;
     private javax.swing.JLabel lblAge1;
@@ -333,19 +462,25 @@ public class ReadEmp extends javax.swing.JPanel {
     private javax.swing.JLabel lblTeaminfo;
     private javax.swing.JLabel lblTeaminfo1;
     private javax.swing.JTextField levelText;
-    private javax.swing.JTextField levelText1;
     private javax.swing.JTextField nameText;
-    private javax.swing.JTextField nameText1;
     private javax.swing.JTextField phoneText;
-    private javax.swing.JTextField phoneText1;
     private javax.swing.JTextField positionText;
-    private javax.swing.JTextField positionText1;
     private javax.swing.JTable profileTable;
     private javax.swing.JButton saveButton;
+    private javax.swing.JTextField searchText;
     private javax.swing.JTextField startdateText;
-    private javax.swing.JTextField startdateText1;
     private javax.swing.JTextField teaminfoText;
-    private javax.swing.JTextField teaminfoText1;
+    private javax.swing.JButton viewButton;
+    private javax.swing.JTextField viewageText;
+    private javax.swing.JTextField viewemailText;
+    private javax.swing.JTextField viewgenderText;
+    private javax.swing.JTextField viewidText;
+    private javax.swing.JTextField viewlevelText;
+    private javax.swing.JTextField viewnameText;
+    private javax.swing.JTextField viewphoneText;
+    private javax.swing.JTextField viewpositionText;
+    private javax.swing.JTextField viewstartText;
+    private javax.swing.JTextField viewteaminfoText;
     // End of variables declaration//GEN-END:variables
 
     private void showTable() {
@@ -355,7 +490,7 @@ public class ReadEmp extends javax.swing.JPanel {
     for (Employee e : emphistory.getHistory())
     {
         Object[] emprow = new Object[10];
-        emprow[0] = e.getName();
+        emprow[0] = e;
         emprow[1] = e.getEmployeeId();
         emprow[2] = e.getAge();
         emprow[3] = e.getEmailAddress();

@@ -4,9 +4,12 @@
  */
 package ui;
 
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 import javax.swing.JOptionPane;
 import model.EmpHistory;
 import model.Employee;
+import java.util.regex.*;
 
 /**
  *
@@ -57,41 +60,94 @@ public class CreateEmp extends javax.swing.JPanel {
         positionText = new javax.swing.JTextField();
         phoneText = new javax.swing.JTextField();
         emailText = new javax.swing.JTextField();
+        nameValid = new javax.swing.JLabel();
+        idValid = new javax.swing.JLabel();
+        ageValid = new javax.swing.JLabel();
+        genderValid = new javax.swing.JLabel();
+        startValid = new javax.swing.JLabel();
+        levelValid = new javax.swing.JLabel();
+        teamValid = new javax.swing.JLabel();
+        positionValid = new javax.swing.JLabel();
+        phoneValid = new javax.swing.JLabel();
+        emailValid = new javax.swing.JLabel();
 
+        setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
         setPreferredSize(new java.awt.Dimension(800, 800));
 
-        jLabel1.setFont(new java.awt.Font("sansserif", 0, 18)); // NOI18N
+        jLabel1.setFont(new java.awt.Font("Apple LiGothic", 1, 24)); // NOI18N
         jLabel1.setText("Create Employee Profile");
 
+        lblName.setFont(new java.awt.Font("AppleGothic", 1, 12)); // NOI18N
         lblName.setText("Emp Name:");
 
+        lblID.setFont(new java.awt.Font("AppleGothic", 1, 12)); // NOI18N
         lblID.setText("Emp ID:");
 
+        lblAge.setFont(new java.awt.Font("AppleGothic", 1, 12)); // NOI18N
         lblAge.setText("Emp Age:");
 
-        lblGender.setText("Emp Gender:");
+        lblGender.setFont(new java.awt.Font("AppleGothic", 1, 12)); // NOI18N
+        lblGender.setText("Emp Gender (M / F / Other):");
 
-        lblStartDate.setText("Start Date:");
+        lblStartDate.setFont(new java.awt.Font("AppleGothic", 1, 12)); // NOI18N
+        lblStartDate.setText("Start Date (mm/dd/yyyy):");
 
-        lblLevel.setText("Level:");
+        lblLevel.setFont(new java.awt.Font("AppleGothic", 1, 12)); // NOI18N
+        lblLevel.setText("Level (L1 / L2 / L3):");
 
+        lblPosition.setFont(new java.awt.Font("AppleGothic", 1, 12)); // NOI18N
         lblPosition.setText("Position Title:");
 
+        lblContact.setFont(new java.awt.Font("AppleGothic", 1, 12)); // NOI18N
         lblContact.setText("Contact Info :");
 
+        lblPhone.setFont(new java.awt.Font("AppleGothic", 1, 12)); // NOI18N
         lblPhone.setText("Phone No -");
 
+        lblEmail.setFont(new java.awt.Font("AppleGothic", 1, 12)); // NOI18N
         lblEmail.setText("Email Address -");
 
+        lblImage.setFont(new java.awt.Font("AppleGothic", 1, 12)); // NOI18N
         lblImage.setText("Emp Image :");
 
+        lblTeaminfo.setFont(new java.awt.Font("AppleGothic", 1, 12)); // NOI18N
         lblTeaminfo.setText("Team Info:");
 
-        saveButton.setFont(new java.awt.Font("sansserif", 0, 14)); // NOI18N
+        saveButton.setFont(new java.awt.Font("AppleGothic", 0, 14)); // NOI18N
         saveButton.setText("Save");
         saveButton.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 saveButtonActionPerformed(evt);
+            }
+        });
+
+        nameText.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyReleased(java.awt.event.KeyEvent evt) {
+                nameTextKeyReleased(evt);
+            }
+        });
+
+        idText.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyReleased(java.awt.event.KeyEvent evt) {
+                idTextKeyReleased(evt);
+            }
+        });
+
+        ageText.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyReleased(java.awt.event.KeyEvent evt) {
+                ageTextKeyReleased(evt);
+            }
+        });
+
+        genderText.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyReleased(java.awt.event.KeyEvent evt) {
+                genderTextKeyReleased(evt);
+            }
+        });
+
+        startdateText.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyReleased(java.awt.event.KeyEvent evt) {
+                startdateTextKeyReleased(evt);
             }
         });
 
@@ -100,6 +156,48 @@ public class CreateEmp extends javax.swing.JPanel {
                 levelTextActionPerformed(evt);
             }
         });
+        levelText.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyReleased(java.awt.event.KeyEvent evt) {
+                levelTextKeyReleased(evt);
+            }
+        });
+
+        phoneText.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyReleased(java.awt.event.KeyEvent evt) {
+                phoneTextKeyReleased(evt);
+            }
+        });
+
+        emailText.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyReleased(java.awt.event.KeyEvent evt) {
+                emailTextKeyReleased(evt);
+            }
+        });
+
+        nameValid.setForeground(new java.awt.Color(255, 0, 0));
+
+        idValid.setForeground(new java.awt.Color(255, 0, 0));
+
+        ageValid.setForeground(new java.awt.Color(255, 0, 0));
+
+        genderValid.setForeground(new java.awt.Color(255, 0, 0));
+
+        startValid.setForeground(new java.awt.Color(255, 0, 0));
+        startValid.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyReleased(java.awt.event.KeyEvent evt) {
+                startValidKeyReleased(evt);
+            }
+        });
+
+        levelValid.setForeground(new java.awt.Color(255, 0, 0));
+
+        teamValid.setForeground(new java.awt.Color(255, 0, 0));
+
+        positionValid.setForeground(new java.awt.Color(255, 0, 0));
+
+        phoneValid.setForeground(new java.awt.Color(255, 0, 0));
+
+        emailValid.setForeground(new java.awt.Color(255, 0, 0));
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
         this.setLayout(layout);
@@ -108,108 +206,147 @@ public class CreateEmp extends javax.swing.JPanel {
             .addGroup(layout.createSequentialGroup()
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(layout.createSequentialGroup()
-                        .addGap(93, 93, 93)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                                .addGap(122, 122, 122)
+                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(lblEmail)
+                                    .addComponent(lblPhone, javax.swing.GroupLayout.PREFERRED_SIZE, 94, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                .addGap(83, 83, 83))
                             .addGroup(layout.createSequentialGroup()
-                                .addGap(173, 173, 173)
-                                .addComponent(saveButton))
-                            .addGroup(layout.createSequentialGroup()
+                                .addGap(93, 93, 93)
                                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                                     .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                                        .addGroup(layout.createSequentialGroup()
-                                            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                                                    .addComponent(lblID, javax.swing.GroupLayout.PREFERRED_SIZE, 68, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                                    .addComponent(lblName)
-                                                    .addComponent(lblAge)
-                                                    .addComponent(lblGender, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                                    .addComponent(lblStartDate, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                                    .addComponent(lblLevel, javax.swing.GroupLayout.PREFERRED_SIZE, 77, javax.swing.GroupLayout.PREFERRED_SIZE))
-                                                .addComponent(lblContact)
-                                                .addComponent(lblImage)
-                                                .addComponent(lblPosition)
-                                                .addComponent(lblTeaminfo))
-                                            .addGap(100, 100, 100))
-                                        .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                                            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 29, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                            .addComponent(lblPhone, javax.swing.GroupLayout.PREFERRED_SIZE, 94, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                            .addGap(83, 83, 83)))
+                                        .addComponent(lblID, javax.swing.GroupLayout.PREFERRED_SIZE, 68, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addComponent(lblName)
+                                        .addComponent(lblAge)
+                                        .addComponent(lblGender, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                        .addComponent(lblStartDate, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                                    .addComponent(lblContact)
+                                    .addComponent(lblPosition)
+                                    .addComponent(lblTeaminfo)
                                     .addGroup(layout.createSequentialGroup()
-                                        .addGap(29, 29, 29)
-                                        .addComponent(lblEmail)
-                                        .addGap(83, 83, 83)))
-                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                                    .addComponent(nameText, javax.swing.GroupLayout.DEFAULT_SIZE, 126, Short.MAX_VALUE)
-                                    .addComponent(idText)
-                                    .addComponent(ageText)
-                                    .addComponent(genderText)
-                                    .addComponent(startdateText)
-                                    .addComponent(levelText)
-                                    .addComponent(teaminfoText)
-                                    .addComponent(positionText)
-                                    .addComponent(phoneText)
-                                    .addComponent(emailText)))))
+                                        .addGap(173, 173, 173)
+                                        .addComponent(saveButton))
+                                    .addComponent(lblImage)
+                                    .addComponent(lblLevel, javax.swing.GroupLayout.PREFERRED_SIZE, 133, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)))
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                            .addComponent(nameText, javax.swing.GroupLayout.DEFAULT_SIZE, 126, Short.MAX_VALUE)
+                            .addComponent(idText)
+                            .addComponent(ageText)
+                            .addComponent(genderText)
+                            .addComponent(levelText)
+                            .addComponent(teaminfoText)
+                            .addComponent(positionText)
+                            .addComponent(phoneText)
+                            .addComponent(emailText)
+                            .addComponent(startdateText))
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(layout.createSequentialGroup()
+                                .addGap(51, 51, 51)
+                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(nameValid, javax.swing.GroupLayout.PREFERRED_SIZE, 110, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addGroup(layout.createSequentialGroup()
+                                        .addGap(6, 6, 6)
+                                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                                            .addComponent(genderValid, javax.swing.GroupLayout.PREFERRED_SIZE, 110, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                            .addGroup(layout.createSequentialGroup()
+                                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                                    .addComponent(idValid, javax.swing.GroupLayout.PREFERRED_SIZE, 110, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                                    .addComponent(levelValid, javax.swing.GroupLayout.PREFERRED_SIZE, 110, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                                    .addComponent(teamValid, javax.swing.GroupLayout.PREFERRED_SIZE, 110, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                                    .addComponent(positionValid, javax.swing.GroupLayout.PREFERRED_SIZE, 110, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                                .addGap(6, 6, 6))
+                                            .addComponent(ageValid, javax.swing.GroupLayout.Alignment.LEADING, javax.swing.GroupLayout.PREFERRED_SIZE, 116, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                                    .addComponent(emailValid, javax.swing.GroupLayout.PREFERRED_SIZE, 92, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(phoneValid, javax.swing.GroupLayout.PREFERRED_SIZE, 192, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                .addComponent(startValid, javax.swing.GroupLayout.PREFERRED_SIZE, 135, javax.swing.GroupLayout.PREFERRED_SIZE))))
                     .addGroup(layout.createSequentialGroup()
                         .addGap(155, 155, 155)
                         .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 270, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addContainerGap(234, Short.MAX_VALUE))
+                .addGap(85, 85, 85))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(jLabel1)
-                .addGap(42, 42, 42)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(lblName)
-                    .addComponent(nameText, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(lblID)
-                    .addComponent(idText, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(lblAge)
-                    .addComponent(ageText, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addComponent(emailValid, javax.swing.GroupLayout.PREFERRED_SIZE, 18, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addGroup(layout.createSequentialGroup()
-                        .addComponent(lblGender)
-                        .addGap(24, 24, 24)
-                        .addComponent(lblStartDate)
-                        .addGap(21, 21, 21)
-                        .addComponent(lblLevel)
-                        .addGap(18, 18, 18)
-                        .addComponent(lblTeaminfo)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                        .addComponent(lblPosition)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                        .addComponent(lblContact)
-                        .addGap(2, 2, 2)
-                        .addComponent(lblPhone)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(lblEmail))
-                    .addGroup(layout.createSequentialGroup()
+                        .addComponent(jLabel1)
+                        .addGap(33, 33, 33)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                             .addGroup(layout.createSequentialGroup()
-                                .addComponent(genderText, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                .addGap(39, 39, 39))
-                            .addComponent(startdateText, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                        .addComponent(levelText, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(12, 12, 12)
-                        .addComponent(teaminfoText, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                        .addComponent(positionText, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(26, 26, 26)
-                        .addComponent(phoneText, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addGap(5, 5, 5)
-                .addComponent(emailText, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(26, 26, 26)
+                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                                    .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                                        .addComponent(nameText, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addComponent(nameValid, javax.swing.GroupLayout.PREFERRED_SIZE, 21, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                    .addComponent(lblName))
+                                .addGap(15, 15, 15)
+                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                                        .addComponent(lblID)
+                                        .addComponent(idText, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                    .addComponent(idValid, javax.swing.GroupLayout.PREFERRED_SIZE, 21, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                                        .addComponent(ageText, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addComponent(lblAge))
+                                    .addComponent(ageValid, javax.swing.GroupLayout.PREFERRED_SIZE, 21, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                .addGap(12, 12, 12)
+                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                                        .addComponent(genderText, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addComponent(lblGender))
+                                    .addGroup(layout.createSequentialGroup()
+                                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                                            .addGroup(layout.createSequentialGroup()
+                                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                                                    .addGroup(layout.createSequentialGroup()
+                                                        .addComponent(genderValid, javax.swing.GroupLayout.PREFERRED_SIZE, 21, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                                        .addGap(15, 15, 15)
+                                                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                                                            .addComponent(lblStartDate)
+                                                            .addComponent(startdateText, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                                                    .addComponent(startValid, javax.swing.GroupLayout.PREFERRED_SIZE, 21, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                                .addGap(18, 18, 18)
+                                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                                                    .addComponent(lblLevel)
+                                                    .addComponent(levelText, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                                            .addComponent(levelValid, javax.swing.GroupLayout.PREFERRED_SIZE, 21, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                        .addGap(18, 18, 18)
+                                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                                            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                                                .addComponent(lblTeaminfo)
+                                                .addComponent(teaminfoText, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                            .addComponent(teamValid, javax.swing.GroupLayout.PREFERRED_SIZE, 21, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                                .addGap(18, 18, 18)
+                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addGroup(layout.createSequentialGroup()
+                                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                                            .addComponent(positionText, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                            .addComponent(lblPosition))
+                                        .addGap(8, 8, 8)
+                                        .addComponent(lblContact))
+                                    .addComponent(positionValid, javax.swing.GroupLayout.PREFERRED_SIZE, 21, javax.swing.GroupLayout.PREFERRED_SIZE))
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                                    .addComponent(phoneText, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(lblPhone)))
+                            .addComponent(phoneValid, javax.swing.GroupLayout.PREFERRED_SIZE, 21, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(14, 14, 14)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                            .addComponent(emailText, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(lblEmail))))
+                .addGap(20, 20, 20)
                 .addComponent(lblImage)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGap(23, 23, 23)
                 .addComponent(saveButton)
-                .addContainerGap(120, Short.MAX_VALUE))
+                .addContainerGap(286, Short.MAX_VALUE))
         );
     }// </editor-fold>//GEN-END:initComponents
 
@@ -258,12 +395,141 @@ public class CreateEmp extends javax.swing.JPanel {
         // TODO add your handling code here:
     }//GEN-LAST:event_levelTextActionPerformed
 
+    private void nameTextKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_nameTextKeyReleased
+        // TODO Name Validation:
+          String PATTERN = "^[a-zA-Z]{1,30}$";
+        Pattern datapattern=Pattern.compile(PATTERN);
+        Matcher datamatch = datapattern.matcher(nameText.getText());
+        if(!datamatch.matches())
+        {
+            nameValid.setText("Name is incorrect");
+        }
+        else
+        {
+            nameValid.setText(null);
+        }
+    }//GEN-LAST:event_nameTextKeyReleased
+
+    private void idTextKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_idTextKeyReleased
+        // TODO ID Validation:
+        String PATTERN = "[0-9]+";
+        Pattern datapattern=Pattern.compile(PATTERN);
+        Matcher datamatch = datapattern.matcher(idText.getText());
+        if(!datamatch.matches())
+        {
+            idValid.setText("ID is incorrect");
+        }
+        else
+        {
+            idValid.setText(null);
+        }
+    }//GEN-LAST:event_idTextKeyReleased
+
+    private void emailTextKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_emailTextKeyReleased
+        // TODO Email Validation:
+        String PATTERN = "^[A-Za-z0-9+_.-]+@(.+)\\.$";
+        Pattern datapattern=Pattern.compile(PATTERN);
+        Matcher datamatch = datapattern.matcher(emailText.getText());
+        if(!datamatch.matches())
+        {
+            emailValid.setText("Email is incorrect");
+        }
+        else
+        {
+            emailValid.setText(null);
+        }
+    }//GEN-LAST:event_emailTextKeyReleased
+
+    private void ageTextKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_ageTextKeyReleased
+        // TODO Age Validation:
+        String PATTERN = "[0-9]+";
+        Pattern datapattern=Pattern.compile(PATTERN);
+        Matcher datamatch = datapattern.matcher(ageText.getText());
+        if(!datamatch.matches())
+        {
+            ageValid.setText("Age is incorrect");
+        }
+        else
+        {
+            ageValid.setText(null);
+        }
+    }//GEN-LAST:event_ageTextKeyReleased
+
+    private void genderTextKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_genderTextKeyReleased
+        // TODO gender validation:
+         String PATTERN = "(?!\\s*$)(?:M|F|Other|)+$";
+        Pattern datapattern=Pattern.compile(PATTERN);
+        Matcher datamatch = datapattern.matcher(genderText.getText());
+        if(!datamatch.matches())
+        {
+            genderValid.setText("Gender is incorrect");
+        }
+        else
+        {
+            genderValid.setText(null);
+        }
+    }//GEN-LAST:event_genderTextKeyReleased
+
+    private void startValidKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_startValidKeyReleased
+        // TODO start Validation:
+        
+    }//GEN-LAST:event_startValidKeyReleased
+
+    private void startdateTextKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_startdateTextKeyReleased
+        // TODO start Validation:
+        String PATTERN = "^[0-3]?[0-9]/[0-3]?[0-9]/(?:[0-9]{2})?[0-9]{2}$";
+        Pattern datapattern=Pattern.compile(PATTERN);
+        Matcher datamatch = datapattern.matcher(startdateText.getText());
+        if(!datamatch.matches())
+        {
+            startValid.setText("Start Date is incorrect");
+        }
+        else
+        {
+            startValid.setText(null);
+        }
+    }//GEN-LAST:event_startdateTextKeyReleased
+
+    private void levelTextKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_levelTextKeyReleased
+        // TODO :
+        String PATTERN = "(?!\\s*$)(?:L1|L2|L3|l1|l2|l3|)+$";
+        Pattern datapattern=Pattern.compile(PATTERN);
+        Matcher datamatch = datapattern.matcher(levelText.getText());
+        if(!datamatch.matches())
+        {
+            levelValid.setText("Level is incorrect");
+        }
+        else
+        {
+            levelValid.setText(null);
+        }
+    }//GEN-LAST:event_levelTextKeyReleased
+
+    private void phoneTextKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_phoneTextKeyReleased
+        // TODO phone number validation:
+        String PATTERN = "[0-9]+";
+        Pattern datapattern=Pattern.compile(PATTERN);
+        Matcher datamatch = datapattern.matcher(phoneText.getText());
+        if(!datamatch.matches())
+        {
+            phoneValid.setText("Phone Number is incorrect");
+        }
+        else
+        {
+            phoneValid.setText(null);
+        }
+    }//GEN-LAST:event_phoneTextKeyReleased
+
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JTextField ageText;
+    private javax.swing.JLabel ageValid;
     private javax.swing.JTextField emailText;
+    private javax.swing.JLabel emailValid;
     private javax.swing.JTextField genderText;
+    private javax.swing.JLabel genderValid;
     private javax.swing.JTextField idText;
+    private javax.swing.JLabel idValid;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel lblAge;
     private javax.swing.JLabel lblContact;
@@ -278,11 +544,17 @@ public class CreateEmp extends javax.swing.JPanel {
     private javax.swing.JLabel lblStartDate;
     private javax.swing.JLabel lblTeaminfo;
     private javax.swing.JTextField levelText;
+    private javax.swing.JLabel levelValid;
     private javax.swing.JTextField nameText;
+    private javax.swing.JLabel nameValid;
     private javax.swing.JTextField phoneText;
+    private javax.swing.JLabel phoneValid;
     private javax.swing.JTextField positionText;
+    private javax.swing.JLabel positionValid;
     private javax.swing.JButton saveButton;
+    private javax.swing.JLabel startValid;
     private javax.swing.JTextField startdateText;
+    private javax.swing.JLabel teamValid;
     private javax.swing.JTextField teaminfoText;
     // End of variables declaration//GEN-END:variables
 }

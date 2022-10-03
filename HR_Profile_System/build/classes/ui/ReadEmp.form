@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 
-<Form version="1.3" maxVersion="1.9" type="org.netbeans.modules.form.forminfo.JPanelFormInfo">
+<Form version="1.5" maxVersion="1.9" type="org.netbeans.modules.form.forminfo.JPanelFormInfo">
   <NonVisualComponents>
     <Component class="javax.swing.JLabel" name="lblPhone">
       <Properties>
@@ -91,6 +91,16 @@
     <Component class="javax.swing.JTextField" name="idText">
     </Component>
   </NonVisualComponents>
+  <Properties>
+    <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
+      <Border info="org.netbeans.modules.form.compat2.border.LineBorderInfo">
+        <LineBorder/>
+      </Border>
+    </Property>
+    <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+      <Color blue="33" green="33" red="ff" type="rgb"/>
+    </Property>
+  </Properties>
   <AuxValues>
     <AuxValue name="FormSettings_autoResourcing" type="java.lang.Integer" value="0"/>
     <AuxValue name="FormSettings_autoSetComponentName" type="java.lang.Boolean" value="false"/>
@@ -114,76 +124,63 @@
                   </Group>
                   <Group type="102" attributes="0">
                       <Group type="103" groupAlignment="0" attributes="0">
-                          <Group type="102" attributes="0">
-                              <EmptySpace min="-2" pref="188" max="-2" attributes="0"/>
-                              <Component id="jLabel1" min="-2" pref="270" max="-2" attributes="0"/>
-                          </Group>
                           <Group type="102" alignment="0" attributes="0">
                               <EmptySpace min="-2" pref="264" max="-2" attributes="0"/>
                               <Group type="103" groupAlignment="0" attributes="0">
-                                  <Group type="102" alignment="0" attributes="0">
-                                      <Group type="103" groupAlignment="0" attributes="0">
-                                          <Component id="lblStartDate1" alignment="0" min="-2" pref="77" max="-2" attributes="0"/>
-                                          <Component id="lblLevel1" min="-2" pref="77" max="-2" attributes="0"/>
-                                          <Component id="lblTeaminfo1" min="-2" max="-2" attributes="0"/>
-                                      </Group>
-                                      <EmptySpace min="-2" pref="129" max="-2" attributes="0"/>
-                                  </Group>
+                                  <Component id="lblID1" alignment="0" min="-2" pref="68" max="-2" attributes="0"/>
+                                  <Component id="lblName1" alignment="0" min="-2" max="-2" attributes="0"/>
+                                  <Component id="lblAge1" alignment="0" min="-2" max="-2" attributes="0"/>
+                                  <Component id="lblGender1" alignment="0" min="-2" max="-2" attributes="0"/>
+                                  <Component id="lblStartDate1" min="-2" pref="77" max="-2" attributes="0"/>
+                                  <Component id="lblLevel1" min="-2" pref="77" max="-2" attributes="0"/>
+                                  <Component id="lblTeaminfo1" min="-2" max="-2" attributes="0"/>
+                                  <Component id="lblPosition1" min="-2" max="-2" attributes="0"/>
                                   <Group type="103" alignment="0" groupAlignment="0" max="-2" attributes="0">
-                                      <Group type="102" alignment="0" attributes="0">
-                                          <Group type="103" groupAlignment="0" attributes="0">
-                                              <Group type="103" alignment="0" groupAlignment="1" attributes="0">
-                                                  <Group type="103" alignment="1" groupAlignment="0" attributes="0">
-                                                      <Component id="lblID1" alignment="0" min="-2" pref="68" max="-2" attributes="0"/>
-                                                      <Component id="lblName1" alignment="0" min="-2" max="-2" attributes="0"/>
-                                                      <Component id="lblAge1" alignment="0" min="-2" max="-2" attributes="0"/>
-                                                      <Component id="lblGender1" alignment="0" min="-2" max="-2" attributes="0"/>
-                                                      <Component id="lblImage1" alignment="0" min="-2" max="-2" attributes="0"/>
-                                                  </Group>
-                                                  <Group type="102" alignment="1" attributes="0">
-                                                      <Component id="lblPosition1" min="-2" max="-2" attributes="0"/>
-                                                      <EmptySpace min="-2" pref="1" max="-2" attributes="0"/>
-                                                  </Group>
-                                              </Group>
-                                              <Component id="lblContact1" alignment="0" min="-2" max="-2" attributes="0"/>
-                                          </Group>
-                                          <EmptySpace max="-2" attributes="0"/>
-                                      </Group>
                                       <Group type="102" alignment="1" attributes="0">
                                           <EmptySpace min="-2" pref="29" max="-2" attributes="0"/>
                                           <Group type="103" groupAlignment="0" attributes="0">
                                               <Component id="lblEmail1" min="-2" max="-2" attributes="0"/>
                                               <Component id="lblPhone1" min="-2" pref="94" max="-2" attributes="0"/>
                                           </Group>
-                                          <EmptySpace min="-2" pref="83" max="-2" attributes="0"/>
                                       </Group>
+                                      <Component id="lblImage1" alignment="0" min="-2" max="-2" attributes="0"/>
+                                      <Component id="lblContact1" alignment="0" min="-2" max="-2" attributes="0"/>
                                   </Group>
                               </Group>
+                              <EmptySpace min="-2" pref="37" max="-2" attributes="0"/>
                               <Group type="103" groupAlignment="0" attributes="0">
-                                  <Component id="positionText1" min="-2" pref="126" max="-2" attributes="0"/>
-                                  <Group type="103" alignment="0" groupAlignment="0" max="-2" attributes="0">
-                                      <Component id="nameText1" alignment="0" max="32767" attributes="0"/>
-                                      <Component id="idText1" alignment="0" max="32767" attributes="0"/>
-                                      <Component id="ageText1" alignment="0" max="32767" attributes="0"/>
-                                      <Component id="genderText1" alignment="0" max="32767" attributes="0"/>
-                                      <Component id="startdateText1" alignment="0" max="32767" attributes="0"/>
-                                      <Component id="levelText1" alignment="0" max="32767" attributes="0"/>
-                                      <Component id="teaminfoText1" alignment="0" max="32767" attributes="0"/>
-                                      <Component id="phoneText1" alignment="0" max="32767" attributes="0"/>
-                                      <Component id="emailText1" alignment="0" min="-2" pref="126" max="-2" attributes="0"/>
+                                  <Component id="viewphoneText" min="-2" pref="126" max="-2" attributes="0"/>
+                                  <Group type="103" groupAlignment="0" max="-2" attributes="0">
+                                      <Component id="viewpositionText" pref="126" max="32767" attributes="0"/>
+                                      <Component id="viewnameText" alignment="0" max="32767" attributes="0"/>
+                                      <Component id="viewidText" alignment="0" max="32767" attributes="0"/>
+                                      <Component id="viewageText" alignment="0" max="32767" attributes="0"/>
+                                      <Component id="viewgenderText" alignment="0" max="32767" attributes="0"/>
+                                      <Component id="viewstartText" alignment="0" max="32767" attributes="0"/>
+                                      <Component id="viewlevelText" alignment="0" max="32767" attributes="0"/>
+                                      <Component id="viewteaminfoText" alignment="0" max="32767" attributes="0"/>
+                                      <Component id="viewemailText" alignment="0" pref="126" max="32767" attributes="0"/>
                                   </Group>
                               </Group>
                           </Group>
+                          <Group type="102" attributes="0">
+                              <EmptySpace min="-2" pref="188" max="-2" attributes="0"/>
+                              <Component id="jLabel1" min="-2" pref="270" max="-2" attributes="0"/>
+                          </Group>
                       </Group>
-                      <EmptySpace min="0" pref="578" max="32767" attributes="0"/>
+                      <EmptySpace min="0" pref="0" max="32767" attributes="0"/>
                   </Group>
               </Group>
               <EmptySpace max="-2" attributes="0"/>
           </Group>
-          <Group type="102" alignment="1" attributes="0">
-              <EmptySpace min="0" pref="0" max="32767" attributes="0"/>
-              <Component id="jButton2" min="-2" max="-2" attributes="0"/>
-              <EmptySpace min="-2" pref="313" max="-2" attributes="0"/>
+          <Group type="102" attributes="0">
+              <EmptySpace min="-2" pref="57" max="-2" attributes="0"/>
+              <Component id="jLabel2" min="-2" max="-2" attributes="0"/>
+              <EmptySpace max="-2" attributes="0"/>
+              <Component id="searchText" min="-2" pref="142" max="-2" attributes="0"/>
+              <EmptySpace min="-2" pref="305" max="-2" attributes="0"/>
+              <Component id="viewButton" min="-2" max="-2" attributes="0"/>
+              <EmptySpace pref="388" max="32767" attributes="0"/>
           </Group>
       </Group>
     </DimensionLayout>
@@ -193,64 +190,73 @@
               <EmptySpace max="-2" attributes="0"/>
               <Component id="jLabel1" min="-2" max="-2" attributes="0"/>
               <EmptySpace type="separate" max="-2" attributes="0"/>
-              <Component id="jScrollPane1" min="-2" pref="64" max="-2" attributes="0"/>
-              <EmptySpace type="separate" max="-2" attributes="0"/>
-              <Component id="jButton2" min="-2" max="-2" attributes="0"/>
+              <Component id="jScrollPane1" min="-2" pref="76" max="-2" attributes="0"/>
+              <EmptySpace max="-2" attributes="0"/>
+              <Group type="103" groupAlignment="3" attributes="0">
+                  <Component id="jLabel2" alignment="3" min="-2" max="-2" attributes="0"/>
+                  <Component id="searchText" alignment="3" min="-2" max="-2" attributes="0"/>
+                  <Component id="viewButton" alignment="3" min="-2" max="-2" attributes="0"/>
+              </Group>
               <EmptySpace min="-2" pref="34" max="-2" attributes="0"/>
               <Group type="103" groupAlignment="3" attributes="0">
                   <Component id="lblName1" alignment="3" min="-2" max="-2" attributes="0"/>
-                  <Component id="nameText1" alignment="3" min="-2" max="-2" attributes="0"/>
+                  <Component id="viewnameText" alignment="0" min="-2" pref="20" max="-2" attributes="0"/>
               </Group>
               <EmptySpace type="unrelated" max="-2" attributes="0"/>
               <Group type="103" groupAlignment="0" attributes="0">
                   <Component id="lblID1" alignment="0" min="-2" max="-2" attributes="0"/>
-                  <Component id="idText1" alignment="0" min="-2" max="-2" attributes="0"/>
+                  <Component id="viewidText" alignment="0" min="-2" max="-2" attributes="0"/>
               </Group>
-              <EmptySpace max="-2" attributes="0"/>
+              <EmptySpace pref="13" max="32767" attributes="0"/>
               <Group type="103" groupAlignment="0" attributes="0">
                   <Component id="lblAge1" alignment="0" min="-2" max="-2" attributes="0"/>
-                  <Component id="ageText1" alignment="0" min="-2" max="-2" attributes="0"/>
+                  <Component id="viewageText" alignment="0" min="-2" max="-2" attributes="0"/>
               </Group>
               <EmptySpace max="-2" attributes="0"/>
               <Group type="103" groupAlignment="0" attributes="0">
                   <Group type="102" alignment="0" attributes="0">
-                      <Component id="genderText1" min="-2" max="-2" attributes="0"/>
+                      <Component id="viewgenderText" min="-2" max="-2" attributes="0"/>
                       <EmptySpace min="-2" pref="12" max="-2" attributes="0"/>
-                      <Component id="startdateText1" min="-2" max="-2" attributes="0"/>
-                      <EmptySpace max="-2" attributes="0"/>
-                      <Component id="levelText1" min="-2" max="-2" attributes="0"/>
-                      <EmptySpace type="unrelated" max="-2" attributes="0"/>
-                      <Component id="teaminfoText1" min="-2" max="-2" attributes="0"/>
-                      <EmptySpace type="unrelated" max="-2" attributes="0"/>
-                      <Component id="positionText1" min="-2" max="-2" attributes="0"/>
+                      <Component id="viewstartText" min="-2" max="-2" attributes="0"/>
                   </Group>
                   <Group type="102" alignment="0" attributes="0">
                       <Component id="lblGender1" min="-2" max="-2" attributes="0"/>
                       <EmptySpace type="separate" max="-2" attributes="0"/>
                       <Component id="lblStartDate1" min="-2" max="-2" attributes="0"/>
-                      <EmptySpace type="separate" max="-2" attributes="0"/>
+                  </Group>
+              </Group>
+              <EmptySpace type="separate" max="-2" attributes="0"/>
+              <Group type="103" groupAlignment="0" attributes="0">
+                  <Group type="102" alignment="0" attributes="0">
                       <Component id="lblLevel1" min="-2" max="-2" attributes="0"/>
                       <EmptySpace type="unrelated" max="-2" attributes="0"/>
                       <Component id="lblTeaminfo1" min="-2" max="-2" attributes="0"/>
-                      <EmptySpace type="separate" max="-2" attributes="0"/>
+                      <EmptySpace min="-2" pref="17" max="-2" attributes="0"/>
                       <Component id="lblPosition1" min="-2" max="-2" attributes="0"/>
-                      <EmptySpace min="-2" pref="11" max="-2" attributes="0"/>
+                      <EmptySpace type="unrelated" max="-2" attributes="0"/>
                       <Component id="lblContact1" min="-2" max="-2" attributes="0"/>
-                      <EmptySpace type="separate" max="-2" attributes="0"/>
-                      <Group type="103" groupAlignment="0" attributes="0">
-                          <Component id="phoneText1" min="-2" max="-2" attributes="0"/>
-                          <Component id="lblPhone1" alignment="0" min="-2" max="-2" attributes="0"/>
-                      </Group>
                   </Group>
+                  <Group type="102" alignment="0" attributes="0">
+                      <Component id="viewlevelText" min="-2" max="-2" attributes="0"/>
+                      <EmptySpace type="unrelated" max="-2" attributes="0"/>
+                      <Component id="viewteaminfoText" min="-2" max="-2" attributes="0"/>
+                      <EmptySpace type="unrelated" max="-2" attributes="0"/>
+                      <Component id="viewpositionText" min="-2" max="-2" attributes="0"/>
+                  </Group>
+              </Group>
+              <EmptySpace type="separate" max="-2" attributes="0"/>
+              <Group type="103" groupAlignment="3" attributes="0">
+                  <Component id="lblPhone1" alignment="3" min="-2" max="-2" attributes="0"/>
+                  <Component id="viewphoneText" alignment="3" min="-2" max="-2" attributes="0"/>
               </Group>
               <EmptySpace max="-2" attributes="0"/>
               <Group type="103" groupAlignment="3" attributes="0">
-                  <Component id="emailText1" alignment="3" min="-2" max="-2" attributes="0"/>
                   <Component id="lblEmail1" alignment="3" min="-2" max="-2" attributes="0"/>
+                  <Component id="viewemailText" alignment="3" min="-2" max="-2" attributes="0"/>
               </Group>
               <EmptySpace type="unrelated" max="-2" attributes="0"/>
               <Component id="lblImage1" min="-2" max="-2" attributes="0"/>
-              <EmptySpace pref="200" max="32767" attributes="0"/>
+              <EmptySpace min="-2" pref="182" max="-2" attributes="0"/>
           </Group>
       </Group>
     </DimensionLayout>
@@ -259,7 +265,7 @@
     <Component class="javax.swing.JLabel" name="jLabel1">
       <Properties>
         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-          <Font name="sansserif" size="18" style="0"/>
+          <Font name="Apple LiGothic" size="24" style="0"/>
         </Property>
         <Property name="text" type="java.lang.String" value="View Employee Profile"/>
       </Properties>
@@ -273,6 +279,9 @@
       <SubComponents>
         <Component class="javax.swing.JTable" name="profileTable">
           <Properties>
+            <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+              <Font name="AppleGothic" size="12" style="1"/>
+            </Property>
             <Property name="model" type="javax.swing.table.TableModel" editor="org.netbeans.modules.form.editors2.TableModelEditor">
               <Table columnCount="10" rowCount="4">
                 <Column editable="true" title="Emp Name" type="java.lang.Object"/>
@@ -345,99 +354,169 @@
               <TableHeader reorderingAllowed="true" resizingAllowed="true"/>
             </Property>
           </Properties>
+          <Events>
+            <EventHandler event="mouseClicked" listener="java.awt.event.MouseListener" parameters="java.awt.event.MouseEvent" handler="profileTableMouseClicked"/>
+          </Events>
         </Component>
       </SubComponents>
     </Container>
     <Component class="javax.swing.JLabel" name="lblName1">
       <Properties>
+        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+          <Font name="AppleGothic" size="12" style="1"/>
+        </Property>
         <Property name="text" type="java.lang.String" value="Emp Name:"/>
       </Properties>
     </Component>
     <Component class="javax.swing.JLabel" name="lblID1">
       <Properties>
+        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+          <Font name="AppleGothic" size="12" style="1"/>
+        </Property>
         <Property name="text" type="java.lang.String" value="Emp ID:"/>
       </Properties>
     </Component>
-    <Component class="javax.swing.JTextField" name="levelText1">
+    <Component class="javax.swing.JTextField" name="viewlevelText">
       <Events>
-        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="levelText1ActionPerformed"/>
+        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="viewlevelTextActionPerformed"/>
       </Events>
     </Component>
     <Component class="javax.swing.JLabel" name="lblAge1">
       <Properties>
+        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+          <Font name="AppleGothic" size="12" style="1"/>
+        </Property>
         <Property name="text" type="java.lang.String" value="Emp Age:"/>
       </Properties>
     </Component>
-    <Component class="javax.swing.JTextField" name="teaminfoText1">
+    <Component class="javax.swing.JTextField" name="viewteaminfoText">
     </Component>
     <Component class="javax.swing.JLabel" name="lblGender1">
       <Properties>
+        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+          <Font name="AppleGothic" size="12" style="1"/>
+        </Property>
         <Property name="text" type="java.lang.String" value="Emp Gender:"/>
       </Properties>
     </Component>
-    <Component class="javax.swing.JTextField" name="positionText1">
+    <Component class="javax.swing.JTextField" name="viewpositionText">
     </Component>
     <Component class="javax.swing.JLabel" name="lblStartDate1">
       <Properties>
+        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+          <Font name="AppleGothic" size="12" style="1"/>
+        </Property>
         <Property name="text" type="java.lang.String" value="Start Date:"/>
       </Properties>
     </Component>
-    <Component class="javax.swing.JTextField" name="phoneText1">
+    <Component class="javax.swing.JTextField" name="viewphoneText">
     </Component>
     <Component class="javax.swing.JLabel" name="lblLevel1">
       <Properties>
+        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+          <Font name="AppleGothic" size="12" style="1"/>
+        </Property>
         <Property name="text" type="java.lang.String" value="Level:"/>
       </Properties>
     </Component>
-    <Component class="javax.swing.JTextField" name="nameText1">
+    <Component class="javax.swing.JTextField" name="viewnameText">
+      <Properties>
+        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+          <Font name="sansserif" size="18" style="1"/>
+        </Property>
+        <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+          <Color blue="99" green="99" red="0" type="rgb"/>
+        </Property>
+      </Properties>
+      <Events>
+        <EventHandler event="keyReleased" listener="java.awt.event.KeyListener" parameters="java.awt.event.KeyEvent" handler="viewnameTextKeyReleased"/>
+      </Events>
     </Component>
-    <Component class="javax.swing.JTextField" name="emailText1">
+    <Component class="javax.swing.JTextField" name="viewemailText">
     </Component>
     <Component class="javax.swing.JLabel" name="lblPosition1">
       <Properties>
+        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+          <Font name="AppleGothic" size="12" style="1"/>
+        </Property>
         <Property name="text" type="java.lang.String" value="Position Title:"/>
       </Properties>
     </Component>
     <Component class="javax.swing.JLabel" name="lblContact1">
       <Properties>
+        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+          <Font name="AppleGothic" size="12" style="1"/>
+        </Property>
         <Property name="text" type="java.lang.String" value="Contact Info :"/>
       </Properties>
     </Component>
-    <Component class="javax.swing.JTextField" name="idText1">
+    <Component class="javax.swing.JTextField" name="viewidText">
+      <Events>
+        <EventHandler event="keyReleased" listener="java.awt.event.KeyListener" parameters="java.awt.event.KeyEvent" handler="viewidTextKeyReleased"/>
+      </Events>
     </Component>
     <Component class="javax.swing.JLabel" name="lblPhone1">
       <Properties>
+        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+          <Font name="AppleGothic" size="12" style="1"/>
+        </Property>
         <Property name="text" type="java.lang.String" value="Phone No -"/>
       </Properties>
     </Component>
-    <Component class="javax.swing.JTextField" name="ageText1">
+    <Component class="javax.swing.JTextField" name="viewageText">
     </Component>
     <Component class="javax.swing.JLabel" name="lblEmail1">
       <Properties>
+        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+          <Font name="AppleGothic" size="12" style="1"/>
+        </Property>
         <Property name="text" type="java.lang.String" value="Email Address -"/>
       </Properties>
     </Component>
-    <Component class="javax.swing.JTextField" name="genderText1">
+    <Component class="javax.swing.JTextField" name="viewgenderText">
     </Component>
     <Component class="javax.swing.JLabel" name="lblImage1">
       <Properties>
+        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+          <Font name="AppleGothic" size="12" style="1"/>
+        </Property>
         <Property name="text" type="java.lang.String" value="Emp Image :"/>
       </Properties>
     </Component>
-    <Component class="javax.swing.JTextField" name="startdateText1">
+    <Component class="javax.swing.JTextField" name="viewstartText">
     </Component>
     <Component class="javax.swing.JLabel" name="lblTeaminfo1">
       <Properties>
+        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+          <Font name="AppleGothic" size="12" style="1"/>
+        </Property>
         <Property name="text" type="java.lang.String" value="Team Info:"/>
       </Properties>
     </Component>
-    <Component class="javax.swing.JButton" name="jButton2">
+    <Component class="javax.swing.JButton" name="viewButton">
       <Properties>
         <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
-          <Font name="sansserif" size="12" style="1"/>
+          <Font name="Arial" size="12" style="1"/>
         </Property>
-        <Property name="text" type="java.lang.String" value="Delete Emp Details"/>
+        <Property name="text" type="java.lang.String" value="View Emp Details"/>
       </Properties>
+      <Events>
+        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="viewButtonActionPerformed"/>
+      </Events>
+    </Component>
+    <Component class="javax.swing.JLabel" name="jLabel2">
+      <Properties>
+        <Property name="font" type="java.awt.Font" editor="org.netbeans.beaninfo.editors.FontEditor">
+          <Font name="Arial" size="12" style="1"/>
+        </Property>
+        <Property name="text" type="java.lang.String" value="Search Employee Details -"/>
+      </Properties>
+    </Component>
+    <Component class="javax.swing.JTextField" name="searchText">
+      <Events>
+        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="searchTextActionPerformed"/>
+        <EventHandler event="keyReleased" listener="java.awt.event.KeyListener" parameters="java.awt.event.KeyEvent" handler="searchTextKeyReleased"/>
+      </Events>
     </Component>
   </SubComponents>
 </Form>
