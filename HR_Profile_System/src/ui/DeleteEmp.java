@@ -47,7 +47,7 @@ public class DeleteEmp extends javax.swing.JPanel {
         jPanel1.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
 
         jLabel1.setFont(new java.awt.Font("Apple LiGothic", 1, 24)); // NOI18N
-        jLabel1.setText("   Delete Employee Profile");
+        jLabel1.setText("    Delete Employee Profile");
         jLabel1.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
 
         profileTable.setBorder(new javax.swing.border.MatteBorder(null));
@@ -65,6 +65,7 @@ public class DeleteEmp extends javax.swing.JPanel {
         ));
         jScrollPane1.setViewportView(profileTable);
 
+        deleteButton.setBackground(new java.awt.Color(204, 204, 255));
         deleteButton.setFont(new java.awt.Font("sansserif", 1, 12)); // NOI18N
         deleteButton.setText("Delete");
         deleteButton.addActionListener(new java.awt.event.ActionListener() {

@@ -4,6 +4,11 @@
  */
 package ui;
 
+import java.awt.Image;
+import java.io.File;
+import java.io.IOException;
+import javax.imageio.ImageIO;
+import javax.swing.ImageIcon;
 import javax.swing.JOptionPane;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableModel;
@@ -97,6 +102,7 @@ public class ReadEmp extends javax.swing.JPanel {
         jLabel2 = new javax.swing.JLabel();
         searchText = new javax.swing.JTextField();
         updateButton = new javax.swing.JButton();
+        labelViewEmpImage = new javax.swing.JLabel();
 
         lblPhone.setText("Phone No -");
 
@@ -129,19 +135,19 @@ public class ReadEmp extends javax.swing.JPanel {
         setForeground(new java.awt.Color(255, 51, 51));
 
         jLabel1.setFont(new java.awt.Font("Apple LiGothic", 0, 24)); // NOI18N
-        jLabel1.setText("    View Employee Profile");
+        jLabel1.setText("     View Employee Profile");
         jLabel1.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
 
         profileTable.setFont(new java.awt.Font("AppleGothic", 1, 12)); // NOI18N
         profileTable.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
-                {null, null, null, null, null, null, null, null, null, null},
-                {null, null, null, null, null, null, null, null, null, null},
-                {null, null, null, null, null, null, null, null, null, null},
-                {null, null, null, null, null, null, null, null, null, null}
+                {null, null, null, null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null, null, null, null}
             },
             new String [] {
-                "Emp Name", "Emp ID", "Emp Age", "Emp Gender", "Emp StartDate", "Emp Level", "Emp TeamInfo", "Emp PositionInfo", "Emp Phoneno", "Emp EmailAddress"
+                "Emp Name", "Emp ID", "Emp Age", "Emp Gender", "Emp StartDate", "Emp Level", "Emp TeamInfo", "Emp PositionInfo", "Emp Phoneno", "Emp EmailAddress", "Emp Image"
             }
         ));
         profileTable.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -241,6 +247,9 @@ public class ReadEmp extends javax.swing.JPanel {
                     .addGroup(layout.createSequentialGroup()
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addGroup(layout.createSequentialGroup()
+                                .addGap(188, 188, 188)
+                                .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 270, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addGroup(layout.createSequentialGroup()
                                 .addGap(264, 264, 264)
                                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                                     .addComponent(lblID1, javax.swing.GroupLayout.PREFERRED_SIZE, 68, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -271,10 +280,8 @@ public class ReadEmp extends javax.swing.JPanel {
                                         .addComponent(viewstartText)
                                         .addComponent(viewlevelText)
                                         .addComponent(viewteaminfoText)
-                                        .addComponent(viewemailText, javax.swing.GroupLayout.DEFAULT_SIZE, 126, Short.MAX_VALUE))))
-                            .addGroup(layout.createSequentialGroup()
-                                .addGap(188, 188, 188)
-                                .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 270, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                                        .addComponent(viewemailText, javax.swing.GroupLayout.DEFAULT_SIZE, 126, Short.MAX_VALUE))
+                                    .addComponent(labelViewEmpImage, javax.swing.GroupLayout.PREFERRED_SIZE, 183, javax.swing.GroupLayout.PREFERRED_SIZE))))
                         .addGap(0, 0, Short.MAX_VALUE)))
                 .addContainerGap())
             .addGroup(layout.createSequentialGroup()
@@ -306,7 +313,7 @@ public class ReadEmp extends javax.swing.JPanel {
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(lblID1)
                     .addComponent(viewidText, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 11, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(lblAge1)
                     .addComponent(viewageText, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
@@ -345,7 +352,9 @@ public class ReadEmp extends javax.swing.JPanel {
                     .addComponent(lblEmail1)
                     .addComponent(viewemailText, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(lblImage1)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(lblImage1)
+                    .addComponent(labelViewEmpImage, javax.swing.GroupLayout.PREFERRED_SIZE, 181, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(182, 182, 182))
         );
     }// </editor-fold>//GEN-END:initComponents
@@ -387,6 +396,13 @@ public class ReadEmp extends javax.swing.JPanel {
            viewphoneText.setText(model.getValueAt(profileTable.getSelectedRow(), 8).toString());
            viewemailText.setText(model.getValueAt(profileTable.getSelectedRow(), 9).toString());
            //lblView.setIcon(model.getValueAt(tblProfiles., WIDTH);
+           try {
+            Image resizedImage  = ImageIO.read(new File(String.valueOf(model.getValueAt(profileTable.getSelectedRow(), 10))));
+            ImageIcon icon = new ImageIcon(resizedImage.getScaledInstance(labelViewEmpImage.getWidth(),labelViewEmpImage.getHeight(),Image.SCALE_SMOOTH));
+            labelViewEmpImage.setIcon(icon);
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
     }//GEN-LAST:event_profileTableMouseClicked
 
     private void searchTextKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_searchTextKeyReleased
@@ -437,6 +453,7 @@ public class ReadEmp extends javax.swing.JPanel {
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JLabel labelViewEmpImage;
     private javax.swing.JLabel lblAge;
     private javax.swing.JLabel lblAge1;
     private javax.swing.JLabel lblContact;
@@ -489,7 +506,7 @@ public class ReadEmp extends javax.swing.JPanel {
     empmodel.setRowCount(0);
     for (Employee e : emphistory.getHistory())
     {
-        Object[] emprow = new Object[10];
+        Object[] emprow = new Object[11];
         emprow[0] = e;
         emprow[1] = e.getEmployeeId();
         emprow[2] = e.getAge();
@@ -500,6 +517,7 @@ public class ReadEmp extends javax.swing.JPanel {
         emprow[7] = e.getTeamInfo();
         emprow[8] = e.getPositionTitle();
         emprow[9] = e.getCellPhone();
+        emprow[10] = e.getPhoto();
         
         empmodel.addRow(emprow);
     }
