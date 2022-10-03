@@ -1,11 +1,27 @@
 # Singh_Deepshikha_002747425
 Add about the project
 Created Employee Profile System for Human Resource Officer to perform operations using Swing Application :
- - Create Employee Data
- - Read/display Employee Data
- - Update Employee Data
- - Search for Employee Data Field
+ - Create Employee Data : 
+       User will enter different fields like Name, Age, ID, Contact Info etc. and Save the entries.
+       
+ - Read/display Employee Data : 
+       User will be able to read the entered Employee profile details by clicking on the indivisual fields.
+       
+ - Update Employee Data :
+       User can goto Read Employee Details and can update the employee information by clicking on Update Emp fields button.
+ - Search for Employee Data Field :
+       User will have the option to select for a specific employee using ANY search parameters of the Employee details. 
  - Data Validation of entered Employee Data Fields
+       Data Validation can be checked on any entered fields on the Create Emp Screen.
+       Name can only be characters.
+       ID can only be numeric.
+       Age can only be numeric.
+       Start date has to be in specified format.
+       Level has to be L1, L2 or L3. Both uppercase or lowercase are allowed.
+       Position Title has to be Jr (Junior), Sr (Senior) or other. Both uppercase or lowercase are allowed.
  - Delete Employee Data
+       User can delete the existing employee details by selecting the field from the Table and clicking on the Delete button .
+ 
+ Abbrevation : Emp - Employee
 
 IDE : Java NetBeans
