@@ -1,5 +1,5 @@
 # Singh_Deepshikha_002747425
-
+Assignment 1 :
 Created Employee Profile System for Human Resource Officer to perform operations using Swing Application :
  - Create Employee Data : 
        User will enter different fields like Name, Age, ID, Contact Info etc. and Save the entries.
@@ -25,3 +25,6 @@ Created Employee Profile System for Human Resource Officer to perform operations
  Abbrevation : Emp - Employee
 
 IDE : Java NetBeans
+
+Assignment 2 :
+Created Hospital Management System for Admins, Doctor, Patient, Community.
