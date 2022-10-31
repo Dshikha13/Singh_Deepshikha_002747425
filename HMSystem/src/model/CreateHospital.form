@@ -26,12 +26,10 @@
                           <Component id="jLabelName" alignment="0" min="-2" max="-2" attributes="0"/>
                       </Group>
                       <EmptySpace type="unrelated" max="-2" attributes="0"/>
-                      <Group type="103" groupAlignment="0" attributes="0">
+                      <Group type="103" groupAlignment="0" max="-2" attributes="0">
                           <Component id="jButtonSave" min="-2" max="-2" attributes="0"/>
-                          <Group type="103" groupAlignment="0" max="-2" attributes="0">
-                              <Component id="jTextFieldName" pref="104" max="32767" attributes="0"/>
-                              <Component id="jTextFieldBedCount" max="32767" attributes="0"/>
-                          </Group>
+                          <Component id="jTextFieldName" pref="104" max="32767" attributes="0"/>
+                          <Component id="jTextFieldBedCount" max="32767" attributes="0"/>
                       </Group>
                   </Group>
               </Group>
@@ -50,13 +48,13 @@
                   <Component id="jTextFieldName" alignment="3" min="-2" max="-2" attributes="0"/>
               </Group>
               <EmptySpace type="unrelated" max="-2" attributes="0"/>
-              <Group type="103" groupAlignment="3" attributes="0">
-                  <Component id="jLabelBedCount" alignment="3" min="-2" max="-2" attributes="0"/>
-                  <Component id="jTextFieldBedCount" alignment="3" min="-2" max="-2" attributes="0"/>
+              <Group type="103" groupAlignment="0" attributes="0">
+                  <Component id="jTextFieldBedCount" min="-2" max="-2" attributes="0"/>
+                  <Component id="jLabelBedCount" alignment="1" min="-2" max="-2" attributes="0"/>
               </Group>
-              <EmptySpace min="-2" pref="26" max="-2" attributes="0"/>
+              <EmptySpace min="-2" pref="31" max="-2" attributes="0"/>
               <Component id="jButtonSave" min="-2" max="-2" attributes="0"/>
-              <EmptySpace pref="141" max="32767" attributes="0"/>
+              <EmptySpace pref="136" max="32767" attributes="0"/>
           </Group>
       </Group>
     </DimensionLayout>

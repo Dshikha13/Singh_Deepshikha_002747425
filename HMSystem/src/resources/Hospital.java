@@ -6,7 +6,7 @@ package resources;
 
 /**
  *
- * @author diksharawat
+ * @author shikhasingh
  */
 public class Hospital {
     String name;
@@ -15,6 +15,7 @@ public class Hospital {
     public Hospital(String name, int bedCount) {
         this.name = name;
         this.bedCount = bedCount;
+        
     }
     
 }

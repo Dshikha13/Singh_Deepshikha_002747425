@@ -177,7 +177,7 @@ public class LoginFrame extends javax.swing.JFrame {
     }//GEN-LAST:event_jButtonCommunityAdminActionPerformed
 
     private void jButtonHospitalAdminActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonHospitalAdminActionPerformed
-        HospitalLoginPanel hospitalLoginPanel = new HospitalLoginPanel();
+        HospitalLoginPanels hospitalLoginPanel = new HospitalLoginPanels();
         jSplitPaneLogin.setRightComponent(hospitalLoginPanel);
     }//GEN-LAST:event_jButtonHospitalAdminActionPerformed
 

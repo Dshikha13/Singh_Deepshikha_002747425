@@ -8,21 +8,30 @@ import java.util.Objects;
 
 /**
  *
- * @author diksharawat
+ * @author shikhasingh
  */
 public class Person {
     
-    String userName;
+     String userName;
     String password;
     String name;
     String contactNo;
+    EnumRole role;
 
-    public Person(String userName, String password, String name, String contactNo) {
+    public Person(String userName, String password, String name, String contactNo, EnumRole role) {
         this.userName = userName;
         this.password = password;
         this.name = name;
         this.contactNo = contactNo;
+        this.role = role;
     }
+
+    @Override
+    public String toString() {
+        return this.name;
+    }
+    
+    
 
     @Override
     public int hashCode() {
@@ -57,6 +66,28 @@ public class Person {
         }
         return Objects.equals(this.contactNo, other.contactNo);
     }
+
+    public String getUserName() {
+        return userName;
+    }
+
+    public String getPassword() {
+        return password;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public String getContactNo() {
+        return contactNo;
+    }
+
+    public EnumRole getRole() {
+        return role;
+    }
+    
+    
     
     
     

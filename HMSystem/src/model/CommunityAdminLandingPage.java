@@ -6,7 +6,7 @@ package model;
 
 /**
  *
- * @author diksharawat
+ * @author shikhasingh
  */
 public class CommunityAdminLandingPage extends javax.swing.JPanel {
 

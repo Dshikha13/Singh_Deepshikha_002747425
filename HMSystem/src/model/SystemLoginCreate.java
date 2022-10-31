@@ -4,17 +4,23 @@
  */
 package model;
 
+import persistence.HMData;
+
+
 /**
  *
- * @author diksharawat
+ * @author shikhasingh
  */
 public class SystemLoginCreate extends javax.swing.JPanel {
 
     /**
      * Creates new form SystemLoginCreate
      */
-    public SystemLoginCreate() {
+     HMData data = new HMData();
+     
+    public SystemLoginCreate(HMData data) {
         initComponents();
+        data = this.data;
     }
 
     /**
@@ -44,16 +50,15 @@ public class SystemLoginCreate extends javax.swing.JPanel {
         jPanelSelectCreatePanelLayout.setHorizontalGroup(
             jPanelSelectCreatePanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanelSelectCreatePanelLayout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(jComboBoxCreate, 0, 88, Short.MAX_VALUE)
-                .addContainerGap())
+                .addComponent(jComboBoxCreate, javax.swing.GroupLayout.PREFERRED_SIZE, 83, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(0, 17, Short.MAX_VALUE))
         );
         jPanelSelectCreatePanelLayout.setVerticalGroup(
             jPanelSelectCreatePanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanelSelectCreatePanelLayout.createSequentialGroup()
-                .addGap(147, 147, 147)
+                .addGap(148, 148, 148)
                 .addComponent(jComboBoxCreate, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(170, Short.MAX_VALUE))
+                .addContainerGap(379, Short.MAX_VALUE))
         );
 
         jSplitCreate.setLeftComponent(jPanelSelectCreatePanel);
@@ -66,7 +71,7 @@ public class SystemLoginCreate extends javax.swing.JPanel {
         );
         jPanelCreatePanelLayout.setVerticalGroup(
             jPanelCreatePanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 340, Short.MAX_VALUE)
+            .addGap(0, 550, Short.MAX_VALUE)
         );
 
         jSplitCreate.setRightComponent(jPanelCreatePanel);
@@ -79,15 +84,23 @@ public class SystemLoginCreate extends javax.swing.JPanel {
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jSplitCreate)
+            .addComponent(jSplitCreate, javax.swing.GroupLayout.DEFAULT_SIZE, 550, Short.MAX_VALUE)
         );
     }// </editor-fold>//GEN-END:initComponents
 
     private void jComboBoxCreateActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jComboBoxCreateActionPerformed
         switch(jComboBoxCreate.getSelectedIndex()){
             case 1:
-                CreatePerson createPerson = new CreatePerson();
+                CreatePerson createPerson = new CreatePerson(data);
                 jSplitCreate.setRightComponent(createPerson);
+                break;
+            case 2:
+                CreateHospital createHospital = new CreateHospital(data);
+                jSplitCreate.setRightComponent(createHospital);
+                break;
+            case 3:
+                CreateEncounter createEncounter = new CreateEncounter(data);
+                jSplitCreate.setRightComponent(createEncounter);
                 break;
         }
     }//GEN-LAST:event_jComboBoxCreateActionPerformed

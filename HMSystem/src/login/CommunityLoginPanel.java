@@ -6,7 +6,7 @@ package login;
 
 /**
  *
- * @author diksharawat
+ * @author shikhasingh
  */
 public class CommunityLoginPanel extends javax.swing.JPanel {
 

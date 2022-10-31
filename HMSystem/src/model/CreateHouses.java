@@ -6,7 +6,7 @@ package model;
 
 /**
  *
- * @author diksharawat
+ * @author shikhasingh
  */
 public class CreateHouses extends javax.swing.JPanel {
 

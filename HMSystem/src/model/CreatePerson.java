@@ -4,12 +4,16 @@
  */
 package model;
 
+import javax.swing.JOptionPane;
 import persistence.HMData;
+
 import resources.Person;
+import resources.EnumRole;
+
 
 /**
  *
- * @author diksharawat
+ * @author shikhasingh
  */
 public class CreatePerson extends javax.swing.JPanel {
     
@@ -18,10 +22,10 @@ public class CreatePerson extends javax.swing.JPanel {
     /**
      * Creates new form CreatePerson
      */
-    public CreatePerson() {
+    public CreatePerson(HMData data) {
+        this.data = data;
         initComponents();
     }
-
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -35,17 +39,17 @@ public class CreatePerson extends javax.swing.JPanel {
         jLabelType = new javax.swing.JLabel();
         jLabelUserName = new javax.swing.JLabel();
         jSeparator1 = new javax.swing.JSeparator();
-        jTextFieldUserName = new javax.swing.JTextField();
+        usernameText = new javax.swing.JTextField();
         jLabelPassword = new javax.swing.JLabel();
-        jPasswordFieldPerson = new javax.swing.JPasswordField();
+        passwordText = new javax.swing.JPasswordField();
         jButtonSave = new javax.swing.JButton();
         jLabel1 = new javax.swing.JLabel();
         jLabelName = new javax.swing.JLabel();
-        jTextFieldName = new javax.swing.JTextField();
+        nameText = new javax.swing.JTextField();
         jLabelContact = new javax.swing.JLabel();
-        jTextFieldContact = new javax.swing.JTextField();
+        contactText = new javax.swing.JTextField();
 
-        jComboBoxPersonType.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Select", "Community Admin", "Hospital Admin", "Doctor", "Patient" }));
+        jComboBoxPersonType.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Select", "Doctor", "Patient" }));
         jComboBoxPersonType.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 jComboBoxPersonTypeActionPerformed(evt);
@@ -56,12 +60,15 @@ public class CreatePerson extends javax.swing.JPanel {
 
         jLabelUserName.setText("UserName");
 
-        jTextFieldUserName.setText("Enter Username");
+        usernameText.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                usernameTextActionPerformed(evt);
+            }
+        });
 
         jLabelPassword.setText("Password");
 
-        jPasswordFieldPerson.setText("jPasswordField1");
-
+        jButtonSave.setFont(new java.awt.Font("Helvetica Neue", 1, 14)); // NOI18N
         jButtonSave.setText("Save");
         jButtonSave.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
@@ -69,14 +76,18 @@ public class CreatePerson extends javax.swing.JPanel {
             }
         });
 
-        jLabel1.setFont(new java.awt.Font("Helvetica Neue", 1, 14)); // NOI18N
+        jLabel1.setFont(new java.awt.Font("Helvetica Neue", 1, 18)); // NOI18N
         jLabel1.setText("Person");
 
         jLabelName.setText("Name");
 
-        jLabelContact.setText("Contact No");
+        nameText.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                nameTextActionPerformed(evt);
+            }
+        });
 
-        jTextFieldContact.setText("jTextField2");
+        jLabelContact.setText("Contact No");
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
         this.setLayout(layout);
@@ -85,79 +96,107 @@ public class CreatePerson extends javax.swing.JPanel {
             .addGroup(layout.createSequentialGroup()
                 .addGap(23, 23, 23)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                        .addComponent(jLabelUserName, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(jLabelType, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                        .addComponent(jLabelPassword, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                    .addComponent(jLabelUserName)
+                    .addComponent(jLabelPassword, javax.swing.GroupLayout.PREFERRED_SIZE, 61, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jLabelName)
+                    .addComponent(jLabelType, javax.swing.GroupLayout.PREFERRED_SIZE, 61, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(jLabelContact))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGap(18, 18, 18)
                 .addComponent(jSeparator1, javax.swing.GroupLayout.PREFERRED_SIZE, 4, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addComponent(jComboBoxPersonType, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jTextFieldUserName)
-                    .addComponent(jPasswordFieldPerson)
-                    .addComponent(jButtonSave)
-                    .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 108, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jTextFieldName)
-                    .addComponent(jTextFieldContact))
-                .addContainerGap(148, Short.MAX_VALUE))
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(7, 7, 7)
+                        .addComponent(jComboBoxPersonType, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addGroup(layout.createSequentialGroup()
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(passwordText, javax.swing.GroupLayout.PREFERRED_SIZE, 108, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(usernameText, javax.swing.GroupLayout.PREFERRED_SIZE, 108, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(nameText, javax.swing.GroupLayout.PREFERRED_SIZE, 108, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(contactText, javax.swing.GroupLayout.PREFERRED_SIZE, 108, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(jButtonSave)))
+                    .addGroup(layout.createSequentialGroup()
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 108, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addContainerGap(555, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addComponent(jSeparator1, javax.swing.GroupLayout.Alignment.TRAILING)
             .addGroup(layout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(jLabel1)
-                .addGap(10, 10, 10)
-                .addComponent(jComboBoxPersonType, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(jTextFieldUserName, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(jPasswordFieldPerson, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(jTextFieldName, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(jTextFieldContact, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 54, Short.MAX_VALUE)
-                .addComponent(jButtonSave)
-                .addGap(26, 26, 26))
-            .addGroup(layout.createSequentialGroup()
-                .addGap(37, 37, 37)
-                .addComponent(jLabelType)
-                .addGap(21, 21, 21)
-                .addComponent(jLabelUserName)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addComponent(jLabelPassword)
-                .addGap(18, 18, 18)
-                .addComponent(jLabelName)
-                .addGap(18, 18, 18)
-                .addComponent(jLabelContact)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(layout.createSequentialGroup()
+                        .addContainerGap()
+                        .addComponent(jLabel1)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addComponent(jComboBoxPersonType, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addComponent(usernameText, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addComponent(passwordText, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(nameText, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(contactText, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(24, 24, 24)
+                        .addComponent(jButtonSave))
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(46, 46, 46)
+                        .addComponent(jLabelType)
+                        .addGap(18, 18, 18)
+                        .addComponent(jLabelUserName)
+                        .addGap(24, 24, 24)
+                        .addComponent(jLabelPassword)
+                        .addGap(18, 18, 18)
+                        .addComponent(jLabelName)
+                        .addGap(18, 18, 18)
+                        .addComponent(jLabelContact)))
+                .addContainerGap(516, Short.MAX_VALUE))
         );
     }// </editor-fold>//GEN-END:initComponents
 
     private void jComboBoxPersonTypeActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jComboBoxPersonTypeActionPerformed
         switch(jComboBoxPersonType.getSelectedIndex()) {
             case 1:
-                jLabel1.setText("Admin");
-                break;
+                 jLabel1.setText("Doctor");
+                 break;
+                
             case 2:
-                jLabel1.setText("Doctor");
-                break;
-            case 3:
                 jLabel1.setText("Patient");
                 break;
+               
         }
     }//GEN-LAST:event_jComboBoxPersonTypeActionPerformed
 
     private void jButtonSaveActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonSaveActionPerformed
-        data.addPerson(new Person(jTextFieldUserName.getText(),jPasswordFieldPerson.getText(),jTextFieldName.getText(),jTextFieldContact.getText()));
+        
+       EnumRole role = EnumRole.SYSTEM_ADMIN;
+        if(jComboBoxPersonType.getSelectedIndex() == 1) {
+            role = EnumRole.DOCTOR;
+       
+        } else if (jComboBoxPersonType.getSelectedIndex() == 2) {
+            role = EnumRole.PATIENT;
+        }
+        
+      data.addPerson(new Person(usernameText.getText(),passwordText.getText(),nameText.getText(),contactText.getText(),role));
+            JOptionPane.showMessageDialog(this, "Person Added");
+        usernameText.setText("");
+        passwordText.setText("");
+        nameText.setText("");
+        contactText.setText("");
     }//GEN-LAST:event_jButtonSaveActionPerformed
+
+    private void nameTextActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_nameTextActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_nameTextActionPerformed
+
+    private void usernameTextActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_usernameTextActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_usernameTextActionPerformed
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JTextField contactText;
     private javax.swing.JButton jButtonSave;
     private javax.swing.JComboBox<String> jComboBoxPersonType;
     private javax.swing.JLabel jLabel1;
@@ -166,10 +205,9 @@ public class CreatePerson extends javax.swing.JPanel {
     private javax.swing.JLabel jLabelPassword;
     private javax.swing.JLabel jLabelType;
     private javax.swing.JLabel jLabelUserName;
-    private javax.swing.JPasswordField jPasswordFieldPerson;
     private javax.swing.JSeparator jSeparator1;
-    private javax.swing.JTextField jTextFieldContact;
-    private javax.swing.JTextField jTextFieldName;
-    private javax.swing.JTextField jTextFieldUserName;
+    private javax.swing.JTextField nameText;
+    private javax.swing.JPasswordField passwordText;
+    private javax.swing.JTextField usernameText;
     // End of variables declaration//GEN-END:variables
 }

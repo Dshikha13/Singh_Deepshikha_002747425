@@ -6,7 +6,7 @@ package login;
 
 /**
  *
- * @author diksharawat
+ * @author shikhasingh
  */
 public class DoctorLoginPanel extends javax.swing.JPanel {
 

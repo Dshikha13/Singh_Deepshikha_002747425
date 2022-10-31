@@ -4,6 +4,8 @@
  */
 package model;
 
+import persistence.HMData;
+
 /**
  *
  * @author shikhasingh
@@ -13,7 +15,9 @@ public class SystemLoginRead extends javax.swing.JPanel {
     /**
      * Creates new form SystemLoginRead
      */
+     HMData data = new HMData();
     public SystemLoginRead() {
+        this.data = data;
         initComponents();
     }
 
@@ -89,9 +93,12 @@ public class SystemLoginRead extends javax.swing.JPanel {
         // TODO add your handling code here:
          switch(jComboBoxRead.getSelectedIndex()){
             case 1:
-                ReadPerson ReadPerson = new ReadPerson();
+                ReadPerson ReadPerson = new ReadPerson(data);
                 jSplitRead.setRightComponent(ReadPerson);
                 break;
+            case 2:
+                break;
+                
         }
         
     }//GEN-LAST:event_jComboBoxReadActionPerformed

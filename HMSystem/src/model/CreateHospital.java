@@ -4,22 +4,27 @@
  */
 package model;
 
+import javax.swing.JOptionPane;
 import persistence.HMData;
 import resources.Hospital;
+import persistence.HMData;
+
 
 /**
  *
- * @author diksharawat
+ * @author shikhasingh
  */
 public class CreateHospital extends javax.swing.JPanel {
     
     HMData data = new HMData();
-    /**
-     * Creates new form CreateHospital
-     */
-    public CreateHospital() {
+   
+    public CreateHospital(HMData data) {
+        this.data = data;
         initComponents();
     }
+
+    
+    
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -64,11 +69,10 @@ public class CreateHospital extends javax.swing.JPanel {
                             .addComponent(jLabelBedCount)
                             .addComponent(jLabelName))
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                             .addComponent(jButtonSave)
-                            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                                .addComponent(jTextFieldName, javax.swing.GroupLayout.DEFAULT_SIZE, 104, Short.MAX_VALUE)
-                                .addComponent(jTextFieldBedCount)))))
+                            .addComponent(jTextFieldName, javax.swing.GroupLayout.DEFAULT_SIZE, 104, Short.MAX_VALUE)
+                            .addComponent(jTextFieldBedCount))))
                 .addContainerGap(191, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
@@ -81,18 +85,21 @@ public class CreateHospital extends javax.swing.JPanel {
                     .addComponent(jLabelName)
                     .addComponent(jTextFieldName, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabelBedCount)
-                    .addComponent(jTextFieldBedCount, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(26, 26, 26)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jTextFieldBedCount, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabelBedCount, javax.swing.GroupLayout.Alignment.TRAILING))
+                .addGap(31, 31, 31)
                 .addComponent(jButtonSave)
-                .addContainerGap(141, Short.MAX_VALUE))
+                .addContainerGap(136, Short.MAX_VALUE))
         );
     }// </editor-fold>//GEN-END:initComponents
 
     private void jButtonSaveActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonSaveActionPerformed
-        Hospital hospital = new Hospital(jTextFieldName.getText(), Integer.parseInt(jTextFieldBedCount.getText()));
+       Hospital hospital = new Hospital(jTextFieldName.getText(), Integer.parseInt(jTextFieldBedCount.getText()));
         data.addHospital(hospital);
+        JOptionPane.showMessageDialog(this, "Hospital Added" );
+        jTextFieldName.setText("");
+        jTextFieldBedCount.setText("");
     }//GEN-LAST:event_jButtonSaveActionPerformed
 
 

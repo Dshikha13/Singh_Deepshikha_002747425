@@ -3,17 +3,20 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package model;
-
+import persistence.HMData;
 /**
  *
  * @author shikhasingh
+ * 
  */
 public class SystemAdminLandingPage extends javax.swing.JFrame {
 
     /**
      * Creates new form SystemAdminLandingPage
      */
+    HMData data;
     public SystemAdminLandingPage() {
+        data = new HMData();
         initComponents();
     }
 
@@ -101,17 +104,21 @@ public class SystemAdminLandingPage extends javax.swing.JFrame {
     private void jComboBoxOperationActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jComboBoxOperationActionPerformed
         switch(jComboBoxOperation.getSelectedIndex()) {
                 case 1:
-                    SystemLoginCreate systemLoginCreate = new SystemLoginCreate();
+                    SystemLoginCreate systemLoginCreate = new SystemLoginCreate(data);
                     jSplitPaneSystemAdmin.setRightComponent(systemLoginCreate);
+                    break;
                 case 2:
                     SystemLoginRead systemLoginRead = new SystemLoginRead();
                     jSplitPaneSystemAdmin.setRightComponent(systemLoginRead);
-                  /*case 3:
+                    break;
+                case 3:
                     SystemLoginUpdate systemLoginUpdate = new SystemLoginUpdate();
                     jSplitPaneSystemAdmin.setRightComponent(systemLoginUpdate);
+                    break;
                 case 4:
                     SystemLoginDelete systemLoginDelete = new SystemLoginDelete();
-                    jSplitPaneSystemAdmin.setRightComponent(systemLoginDelete);*/  
+                    jSplitPaneSystemAdmin.setRightComponent(systemLoginDelete);
+                    break;
                    
         }
                     
