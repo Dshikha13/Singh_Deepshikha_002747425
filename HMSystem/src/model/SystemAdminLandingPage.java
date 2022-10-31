@@ -3,20 +3,21 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package model;
+
 import persistence.HMData;
+
 /**
  *
  * @author shikhasingh
- * 
  */
 public class SystemAdminLandingPage extends javax.swing.JFrame {
-
+    
+    static HMData data;
     /**
-     * Creates new form SystemAdminLandingPage
+     * Creates new form SystemAdminLandingPageGG
      */
-    HMData data;
-    public SystemAdminLandingPage() {
-        data = new HMData();
+    public SystemAdminLandingPage(HMData data) {
+        this.data = data;
         initComponents();
     }
 
@@ -29,100 +30,116 @@ public class SystemAdminLandingPage extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        jSplitPaneSystemAdmin = new javax.swing.JSplitPane();
-        jPanelAdminCrud = new javax.swing.JPanel();
-        jLabelSelectOperation = new javax.swing.JLabel();
-        jComboBoxOperation = new javax.swing.JComboBox<>();
+        jSplitPane1 = new javax.swing.JSplitPane();
         jPanel1 = new javax.swing.JPanel();
+        jLabelOperation = new javax.swing.JLabel();
+        jComboBoxOperation = new javax.swing.JComboBox<>();
+        jLabelComponent = new javax.swing.JLabel();
+        jComboBoxComponent = new javax.swing.JComboBox<>();
+        jButtonOk = new javax.swing.JButton();
+        jPanel2 = new javax.swing.JPanel();
 
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        jLabelOperation.setText("Operation");
 
-        jLabelSelectOperation.setFont(new java.awt.Font("Helvetica Neue", 1, 14)); // NOI18N
-        jLabelSelectOperation.setText("Operation");
+        jComboBoxOperation.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Select", "Create", "Read" }));
 
-        jComboBoxOperation.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Select Operation", "Create", "Read", "Update", "Delete" }));
-        jComboBoxOperation.addActionListener(new java.awt.event.ActionListener() {
+        jLabelComponent.setText("Component");
+
+        jComboBoxComponent.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Select", "Person", "Hospital", "Encounter" }));
+
+        jButtonOk.setText("OK");
+        jButtonOk.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jComboBoxOperationActionPerformed(evt);
+                jButtonOkActionPerformed(evt);
             }
         });
-
-        javax.swing.GroupLayout jPanelAdminCrudLayout = new javax.swing.GroupLayout(jPanelAdminCrud);
-        jPanelAdminCrud.setLayout(jPanelAdminCrudLayout);
-        jPanelAdminCrudLayout.setHorizontalGroup(
-            jPanelAdminCrudLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanelAdminCrudLayout.createSequentialGroup()
-                .addContainerGap()
-                .addGroup(jPanelAdminCrudLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(jPanelAdminCrudLayout.createSequentialGroup()
-                        .addComponent(jComboBoxOperation, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addGap(0, 0, Short.MAX_VALUE))
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanelAdminCrudLayout.createSequentialGroup()
-                        .addGap(0, 0, Short.MAX_VALUE)
-                        .addComponent(jLabelSelectOperation, javax.swing.GroupLayout.PREFERRED_SIZE, 132, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addContainerGap())
-        );
-        jPanelAdminCrudLayout.setVerticalGroup(
-            jPanelAdminCrudLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanelAdminCrudLayout.createSequentialGroup()
-                .addGap(67, 67, 67)
-                .addComponent(jLabelSelectOperation)
-                .addGap(18, 18, 18)
-                .addComponent(jComboBoxOperation, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(152, Short.MAX_VALUE))
-        );
-
-        jSplitPaneSystemAdmin.setLeftComponent(jPanelAdminCrud);
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
         jPanel1Layout.setHorizontalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 550, Short.MAX_VALUE)
+            .addGroup(jPanel1Layout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(jLabelOperation)
+                    .addComponent(jLabelComponent)
+                    .addComponent(jComboBoxComponent, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(jButtonOk)
+                    .addComponent(jComboBoxOperation, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 278, Short.MAX_VALUE)
+            .addGroup(jPanel1Layout.createSequentialGroup()
+                .addGap(41, 41, 41)
+                .addComponent(jLabelOperation)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jComboBoxOperation, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(jLabelComponent)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jComboBoxComponent, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(18, 18, 18)
+                .addComponent(jButtonOk)
+                .addContainerGap(114, Short.MAX_VALUE))
         );
 
-        jSplitPaneSystemAdmin.setRightComponent(jPanel1);
+        jSplitPane1.setLeftComponent(jPanel1);
+
+        javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
+        jPanel2.setLayout(jPanel2Layout);
+        jPanel2Layout.setHorizontalGroup(
+            jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 295, Short.MAX_VALUE)
+        );
+        jPanel2Layout.setVerticalGroup(
+            jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 300, Short.MAX_VALUE)
+        );
+
+        jSplitPane1.setRightComponent(jPanel2);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jSplitPaneSystemAdmin)
+            .addComponent(jSplitPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 400, Short.MAX_VALUE)
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jSplitPaneSystemAdmin, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 278, javax.swing.GroupLayout.PREFERRED_SIZE)
+            .addComponent(jSplitPane1)
         );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void jComboBoxOperationActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jComboBoxOperationActionPerformed
-        switch(jComboBoxOperation.getSelectedIndex()) {
-                case 1:
-                    SystemLoginCreate systemLoginCreate = new SystemLoginCreate(data);
-                    jSplitPaneSystemAdmin.setRightComponent(systemLoginCreate);
-                    break;
-                case 2:
-                    SystemLoginRead systemLoginRead = new SystemLoginRead();
-                    jSplitPaneSystemAdmin.setRightComponent(systemLoginRead);
-                    break;
-                case 3:
-                    SystemLoginUpdate systemLoginUpdate = new SystemLoginUpdate();
-                    jSplitPaneSystemAdmin.setRightComponent(systemLoginUpdate);
-                    break;
-                case 4:
-                    SystemLoginDelete systemLoginDelete = new SystemLoginDelete();
-                    jSplitPaneSystemAdmin.setRightComponent(systemLoginDelete);
-                    break;
-                   
+    private void jButtonOkActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonOkActionPerformed
+        switch (jComboBoxOperation.getSelectedIndex()) {
+            case 1:
+                if(jComboBoxComponent.getSelectedIndex() == 1) {
+                    CreatePerson createPerson = new CreatePerson(data);
+                    jSplitPane1.setRightComponent(createPerson);
+                } else if (jComboBoxComponent.getSelectedIndex() == 2){
+                    CreateHospital createHospital = new CreateHospital(data);
+                    jSplitPane1.setRightComponent(createHospital);
+                } else {
+                    CreateEncounter createEncounter = new CreateEncounter(data);
+                    jSplitPane1.setRightComponent(createEncounter);
+                }
+                break;
+            case 2 :
+                if(jComboBoxComponent.getSelectedIndex() == 1) {
+                    ReadPerson readPerson = new ReadPerson(data);
+                    jSplitPane1.setRightComponent(readPerson);
+                } else if (jComboBoxComponent.getSelectedIndex() == 2){
+                    ReadHospital readHospital = new ReadHospital(data);
+                    jSplitPane1.setRightComponent(readHospital);
+                } else {
+                    ReadEncounter readEncounter = new ReadEncounter(data);
+                    jSplitPane1.setRightComponent(readEncounter);
+                }
         }
-                    
-    }//GEN-LAST:event_jComboBoxOperationActionPerformed
+    }//GEN-LAST:event_jButtonOkActionPerformed
 
     /**
      * @param args the command line arguments
@@ -150,20 +167,24 @@ public class SystemAdminLandingPage extends javax.swing.JFrame {
             java.util.logging.Logger.getLogger(SystemAdminLandingPage.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
         }
         //</editor-fold>
+        //</editor-fold>
 
         /* Create and display the form */
         java.awt.EventQueue.invokeLater(new Runnable() {
             public void run() {
-                new SystemAdminLandingPage().setVisible(true);
+                new SystemAdminLandingPage(data).setVisible(true);
             }
         });
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton jButtonOk;
+    private javax.swing.JComboBox<String> jComboBoxComponent;
     private javax.swing.JComboBox<String> jComboBoxOperation;
-    private javax.swing.JLabel jLabelSelectOperation;
+    private javax.swing.JLabel jLabelComponent;
+    private javax.swing.JLabel jLabelOperation;
     private javax.swing.JPanel jPanel1;
-    private javax.swing.JPanel jPanelAdminCrud;
-    private javax.swing.JSplitPane jSplitPaneSystemAdmin;
+    private javax.swing.JPanel jPanel2;
+    private javax.swing.JSplitPane jSplitPane1;
     // End of variables declaration//GEN-END:variables
 }

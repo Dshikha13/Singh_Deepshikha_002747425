@@ -4,11 +4,11 @@
  */
 package model;
 
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 import javax.swing.JOptionPane;
 import persistence.HMData;
 import resources.Hospital;
-import persistence.HMData;
-
 
 /**
  *
@@ -17,14 +17,13 @@ import persistence.HMData;
 public class CreateHospital extends javax.swing.JPanel {
     
     HMData data = new HMData();
-   
+    /**
+     * Creates new form CreateHospital
+     */
     public CreateHospital(HMData data) {
         this.data = data;
         initComponents();
     }
-
-    
-    
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -36,15 +35,32 @@ public class CreateHospital extends javax.swing.JPanel {
     private void initComponents() {
 
         jLabelName = new javax.swing.JLabel();
-        jLabelBedCount = new javax.swing.JLabel();
+        jLabelCity = new javax.swing.JLabel();
         jTextFieldName = new javax.swing.JTextField();
-        jTextFieldBedCount = new javax.swing.JTextField();
+        jTextFieldCity = new javax.swing.JTextField();
         jLabelHospital = new javax.swing.JLabel();
         jButtonSave = new javax.swing.JButton();
+        lblName = new javax.swing.JLabel();
+        jLabelCommunity = new javax.swing.JLabel();
+        jTextFieldCommunity = new javax.swing.JTextField();
+        lblCity = new javax.swing.JLabel();
+        lblCommunity = new javax.swing.JLabel();
 
         jLabelName.setText("Name");
 
-        jLabelBedCount.setText("Bed Count");
+        jLabelCity.setText("City");
+
+        jTextFieldName.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyReleased(java.awt.event.KeyEvent evt) {
+                jTextFieldNameKeyReleased(evt);
+            }
+        });
+
+        jTextFieldCity.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyReleased(java.awt.event.KeyEvent evt) {
+                jTextFieldCityKeyReleased(evt);
+            }
+        });
 
         jLabelHospital.setFont(new java.awt.Font("Helvetica Neue", 1, 14)); // NOI18N
         jLabelHospital.setText("Hospital Details");
@@ -53,6 +69,19 @@ public class CreateHospital extends javax.swing.JPanel {
         jButtonSave.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 jButtonSaveActionPerformed(evt);
+            }
+        });
+
+        jLabelCommunity.setText("Community");
+
+        jTextFieldCommunity.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jTextFieldCommunityActionPerformed(evt);
+            }
+        });
+        jTextFieldCommunity.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyReleased(java.awt.event.KeyEvent evt) {
+                jTextFieldCommunityKeyReleased(evt);
             }
         });
 
@@ -65,15 +94,29 @@ public class CreateHospital extends javax.swing.JPanel {
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(jLabelHospital)
                     .addGroup(layout.createSequentialGroup()
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(jLabelBedCount)
-                            .addComponent(jLabelName))
+                        .addComponent(jLabelName)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                            .addComponent(jButtonSave)
-                            .addComponent(jTextFieldName, javax.swing.GroupLayout.DEFAULT_SIZE, 104, Short.MAX_VALUE)
-                            .addComponent(jTextFieldBedCount))))
-                .addContainerGap(191, Short.MAX_VALUE))
+                        .addComponent(jButtonSave))
+                    .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                        .addGroup(javax.swing.GroupLayout.Alignment.LEADING, layout.createSequentialGroup()
+                            .addComponent(jLabelCity, javax.swing.GroupLayout.PREFERRED_SIZE, 42, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(jTextFieldCity, javax.swing.GroupLayout.PREFERRED_SIZE, 124, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGroup(javax.swing.GroupLayout.Alignment.LEADING, layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                            .addComponent(jTextFieldName, javax.swing.GroupLayout.PREFERRED_SIZE, 124, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addGroup(javax.swing.GroupLayout.Alignment.LEADING, layout.createSequentialGroup()
+                                .addComponent(jLabelCommunity, javax.swing.GroupLayout.PREFERRED_SIZE, 83, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(18, 18, 18)
+                                .addComponent(jTextFieldCommunity, javax.swing.GroupLayout.PREFERRED_SIZE, 126, javax.swing.GroupLayout.PREFERRED_SIZE)))))
+                .addGap(78, 78, 78)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(lblName, javax.swing.GroupLayout.PREFERRED_SIZE, 237, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(6, 6, 6)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(lblCommunity, javax.swing.GroupLayout.PREFERRED_SIZE, 276, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(lblCity, javax.swing.GroupLayout.PREFERRED_SIZE, 270, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                .addContainerGap(159, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -81,34 +124,91 @@ public class CreateHospital extends javax.swing.JPanel {
                 .addGap(16, 16, 16)
                 .addComponent(jLabelHospital)
                 .addGap(18, 18, 18)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabelName)
-                    .addComponent(jTextFieldName, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                        .addComponent(jLabelName)
+                        .addComponent(jTextFieldName, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(lblName, javax.swing.GroupLayout.PREFERRED_SIZE, 23, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jTextFieldBedCount, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jLabelBedCount, javax.swing.GroupLayout.Alignment.TRAILING))
-                .addGap(31, 31, 31)
+                    .addComponent(jLabelCity)
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                        .addComponent(jTextFieldCity, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(lblCity, javax.swing.GroupLayout.PREFERRED_SIZE, 23, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addGap(12, 12, 12)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabelCommunity, javax.swing.GroupLayout.PREFERRED_SIZE, 25, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jTextFieldCommunity, javax.swing.GroupLayout.PREFERRED_SIZE, 23, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(lblCommunity, javax.swing.GroupLayout.PREFERRED_SIZE, 25, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(22, 22, 22)
                 .addComponent(jButtonSave)
-                .addContainerGap(136, Short.MAX_VALUE))
+                .addContainerGap(255, Short.MAX_VALUE))
         );
     }// </editor-fold>//GEN-END:initComponents
 
     private void jButtonSaveActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonSaveActionPerformed
-       Hospital hospital = new Hospital(jTextFieldName.getText(), Integer.parseInt(jTextFieldBedCount.getText()));
+        Hospital hospital = new Hospital(jTextFieldName.getText(),jTextFieldCity.getText());
         data.addHospital(hospital);
         JOptionPane.showMessageDialog(this, "Hospital Added" );
         jTextFieldName.setText("");
-        jTextFieldBedCount.setText("");
+        jTextFieldCity.setText("");
     }//GEN-LAST:event_jButtonSaveActionPerformed
+
+    private void jTextFieldNameKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_jTextFieldNameKeyReleased
+        // TODO add your handling code here:
+        String PATTERN = "^[A-Za-z]{2,29}$";
+        Pattern pattern = Pattern.compile(PATTERN);
+        Matcher match = pattern.matcher(jTextFieldName.getText());
+        if (!match.matches()){
+            lblName.setText("Please enter valid Name");
+        }
+        else{
+            lblName.setText(null);
+        }
+    }//GEN-LAST:event_jTextFieldNameKeyReleased
+
+    private void jTextFieldCityKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_jTextFieldCityKeyReleased
+        // TODO add your handling code here:
+        String PATTERN = "^[A-Za-z]{2,29}$";
+        Pattern pattern = Pattern.compile(PATTERN);
+        Matcher match = pattern.matcher(jTextFieldCity.getText());
+        if (!match.matches()){
+            lblCity.setText("Please enter valid City Name");
+        }
+        else{
+            lblCity.setText(null);
+        }
+    }//GEN-LAST:event_jTextFieldCityKeyReleased
+
+    private void jTextFieldCommunityActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextFieldCommunityActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jTextFieldCommunityActionPerformed
+
+    private void jTextFieldCommunityKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_jTextFieldCommunityKeyReleased
+        // TODO add your handling code here:
+         String PATTERN = "^[A-Za-z]{2,29}$";
+        Pattern pattern = Pattern.compile(PATTERN);
+        Matcher match = pattern.matcher(jTextFieldCommunity.getText());
+        if (!match.matches()){
+            lblCommunity.setText("Invalid Community Name");
+        }
+        else{
+            lblCommunity.setText(null);
+        }
+    }//GEN-LAST:event_jTextFieldCommunityKeyReleased
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton jButtonSave;
-    private javax.swing.JLabel jLabelBedCount;
+    private javax.swing.JLabel jLabelCity;
+    private javax.swing.JLabel jLabelCommunity;
     private javax.swing.JLabel jLabelHospital;
     private javax.swing.JLabel jLabelName;
-    private javax.swing.JTextField jTextFieldBedCount;
+    private javax.swing.JTextField jTextFieldCity;
+    private javax.swing.JTextField jTextFieldCommunity;
     private javax.swing.JTextField jTextFieldName;
+    private javax.swing.JLabel lblCity;
+    private javax.swing.JLabel lblCommunity;
+    private javax.swing.JLabel lblName;
     // End of variables declaration//GEN-END:variables
 }

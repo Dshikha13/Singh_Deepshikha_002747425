@@ -10,12 +10,34 @@ package resources;
  */
 public class Hospital {
     String name;
-    int bedCount;
+    String bedCount;
     
-    public Hospital(String name, int bedCount) {
+    public Hospital(String name, String bedCount) {
         this.name = name;
         this.bedCount = bedCount;
-        
     }
+
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public String getBedCount() {
+        return bedCount;
+    }
+
+    public void setBedCount(String bedCount) {
+        this.bedCount = bedCount;
+    }
+
+    @Override
+    public String toString() {
+        return name;
+    }
+    
+    
     
 }

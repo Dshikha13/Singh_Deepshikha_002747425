@@ -9,6 +9,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+//import resources.Doctor;
 import resources.City;
 import resources.Community;
 import resources.EnumRole;
@@ -24,7 +25,7 @@ import resources.Person;
 public class HMData {
     
     //System Admin Login Details
-   Map<String, String> adminCreds = new HashMap<String,String>(1);
+    Map<String, String> adminCreds = new HashMap<String,String>(1);
     
     //Person List
     List<Person> personList;
@@ -38,22 +39,24 @@ public class HMData {
     List<Community> communityList;
     
     List<HospitalDirectory> hospitalDirectoryList;
- 
     
-     public HMData(){
+  //  List<Doctor> doctorList;
+    
+    public HMData(){
         adminCreds.put("Admin","Admin123");
         this.personList = new ArrayList<Person>();
         this.cityList = new ArrayList<City>();
         this.houseList = new ArrayList<House>();
         this.communityList = new ArrayList<Community>();
+        this.hospitalList = new ArrayList<Hospital>();
         this.hospitalDirectoryList = new ArrayList<HospitalDirectory>();
         // Added Sample Person
-        //this.personList.add(new Person("Diksha","Diksha123","Diksha","123",EnumRole.COMMUNITY_ADMIN));
-        this.personList.add(new Person("Doctor1","Doctor123","Shikha","123456",EnumRole.DOCTOR));
-        this.personList.add(new Person("Patient1","Patient123","Diksha","987654",EnumRole.PATIENT));
+        this.personList.add(new Person("Diksha","Diksha123","Diksha","123",EnumRole.COMMUNITY_ADMIN));
+        this.personList.add(new Person("Rishabh","Diksha123","Rishabh","123",EnumRole.DOCTOR));
+        this.personList.add(new Person("Shikha","Diksha123","Shikha","123",EnumRole.PATIENT));
         // Added Sample Cities
         this.cityList.add(new City("Boston", "Massashuttes", "US"));
-        this.cityList.add(new City("Vermont", "Massashuttes", "US"));
+        this.cityList.add(new City("Allston", "Massashuttes", "US"));
         // Added Sample House
         this.houseList.add(new House("Apt 2","11 Scottfield Rd","02134"));
         this.houseList.add(new House("Apt 3","11 Scottfield Rd","02134"));
@@ -61,9 +64,13 @@ public class HMData {
         this.communityList.add(new Community("Hindu", "1800", "Live and Let Live"));
         this.communityList.add(new Community("Test", "2022", "GG"));
         // Added Sample Hospital
+        this.hospitalList.add(new Hospital("Fortis","100"));
+        this.hospitalList.add(new Hospital("WockHard","100"));
+        //Added Sample DoctorDetails
+     //   this.doctorList.add(new Doctor("Derik","Neuro","Boston"));
     }
     
-   public Map<String, String> getAdminCreds() {
+    public Map<String, String> getAdminCreds() {
         return adminCreds;
     }
     
@@ -79,6 +86,10 @@ public class HMData {
         personList.remove(person);
     }
     
+    public List<Person> getPersonList() {
+        return personList;
+    }
+    
     // Hospital Methods
     public void addHospital(Hospital h) {
         hospitalList.add(h);
@@ -92,8 +103,8 @@ public class HMData {
         hospitalList.set(index, h);
     }
     
-    public List<Person> getPersonList() {
-        return personList;
+    public void deleteHospital(Hospital c) {
+        hospitalList.remove(c);
     }
     
     //City Methods
@@ -149,14 +160,47 @@ public class HMData {
     public void deleteCommunity(Community c) {
         communityList.remove(c);
     }
+    //Hospital Directory Methods
+    
+    public void addHospitalDir(HospitalDirectory c) {
+        hospitalDirectoryList.add(c);
+    }
+    
+    public List<HospitalDirectory> getHospitalDir() {
+        return hospitalDirectoryList;
+    }
+    
+    public void updateHospitalDir(int index, HospitalDirectory c) {
+        hospitalDirectoryList.set(index, c);
+    }
+    
+    public void deleteHospitalDir(HospitalDirectory c) {
+        hospitalDirectoryList.remove(c);
+    }
+    //Doctor method
+
+  /*  public void addDoctor(Doctor d) {
+        doctorList.add(d);
+    }
+    
+    public List<Doctor> getDoctor() {
+        return doctorList;
+    }
+    
+    public void update(int index, Doctor d) {
+        doctorList.set(index, d);
+    }
+    
+    public void deleteDoctor(Doctor d) {
+        doctorList.remove(d);
+    }
+
+    private static class Doctor {
+
+        public Doctor() {
+        }
+    }*/
+    }
     
 
-}
-
-    
-
-
-    
-    
-    
 

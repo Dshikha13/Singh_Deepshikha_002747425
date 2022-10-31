@@ -4,16 +4,28 @@
  */
 package login;
 
+import java.awt.Component;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+import javax.swing.JOptionPane;
+import model.DoctorDetalsLandingPage;
+import persistence.HMData;
+import resources.EnumRole;
+
 /**
  *
  * @author shikhasingh
  */
 public class DoctorLoginPanel extends javax.swing.JPanel {
+    
+     HMData data;
+    private Component frame;
 
     /**
      * Creates new form SystemLoginPanel
      */
-    public DoctorLoginPanel() {
+    public DoctorLoginPanel(HMData data) {
+        this.data = data;
         initComponents();
     }
 
@@ -32,16 +44,24 @@ public class DoctorLoginPanel extends javax.swing.JPanel {
         jPasswordLogin = new javax.swing.JPasswordField();
         jButtonLogin = new javax.swing.JButton();
         jLabelDoctorLogin = new javax.swing.JLabel();
+        lblUserValidation = new javax.swing.JLabel();
 
-        jTextFieldUserName.setText("Enter Username");
+        jTextFieldUserName.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyReleased(java.awt.event.KeyEvent evt) {
+                jTextFieldUserNameKeyReleased(evt);
+            }
+        });
 
         jLabelUserName.setText("UserName");
 
         jLabelPassword.setText("Password");
 
-        jPasswordLogin.setText("jPasswordField1");
-
         jButtonLogin.setText("Login");
+        jButtonLogin.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButtonLoginActionPerformed(evt);
+            }
+        });
 
         jLabelDoctorLogin.setFont(new java.awt.Font("Helvetica Neue", 1, 14)); // NOI18N
         jLabelDoctorLogin.setText("Doctor Admin Login");
@@ -53,22 +73,24 @@ public class DoctorLoginPanel extends javax.swing.JPanel {
             .addGroup(layout.createSequentialGroup()
                 .addGap(124, 124, 124)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jLabelDoctorLogin)
                     .addGroup(layout.createSequentialGroup()
-                        .addComponent(jLabelDoctorLogin)
-                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
-                    .addGroup(layout.createSequentialGroup()
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
+                            .addComponent(jLabelPassword, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(jLabelUserName, javax.swing.GroupLayout.DEFAULT_SIZE, 73, Short.MAX_VALUE))
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(jLabelUserName, javax.swing.GroupLayout.DEFAULT_SIZE, 103, Short.MAX_VALUE)
                             .addGroup(layout.createSequentialGroup()
-                                .addComponent(jLabelPassword)
-                                .addGap(0, 0, Short.MAX_VALUE)))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(jButtonLogin)
-                            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                                .addComponent(jTextFieldUserName, javax.swing.GroupLayout.DEFAULT_SIZE, 141, Short.MAX_VALUE)
-                                .addComponent(jPasswordLogin)))
-                        .addGap(26, 26, 26))))
+                                .addGap(18, 18, 18)
+                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(jButtonLogin)
+                                    .addGroup(layout.createSequentialGroup()
+                                        .addComponent(jTextFieldUserName, javax.swing.GroupLayout.PREFERRED_SIZE, 141, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                                        .addComponent(lblUserValidation, javax.swing.GroupLayout.PREFERRED_SIZE, 328, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                            .addGroup(layout.createSequentialGroup()
+                                .addGap(18, 18, 18)
+                                .addComponent(jPasswordLogin, javax.swing.GroupLayout.PREFERRED_SIZE, 141, javax.swing.GroupLayout.PREFERRED_SIZE)))))
+                .addContainerGap(57, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -76,18 +98,46 @@ public class DoctorLoginPanel extends javax.swing.JPanel {
                 .addGap(42, 42, 42)
                 .addComponent(jLabelDoctorLogin)
                 .addGap(32, 32, 32)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jTextFieldUserName, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jLabelUserName))
-                .addGap(18, 18, 18)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                        .addComponent(jTextFieldUserName, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(jLabelUserName))
+                    .addComponent(lblUserValidation, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 21, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(20, 20, 20)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabelPassword)
                     .addComponent(jPasswordLogin, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(18, 18, 18)
                 .addComponent(jButtonLogin)
-                .addContainerGap(103, Short.MAX_VALUE))
+                .addContainerGap(240, Short.MAX_VALUE))
         );
     }// </editor-fold>//GEN-END:initComponents
+
+    private void jButtonLoginActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonLoginActionPerformed
+        // TODO add your handling code here:
+         if (data.getPersonList().stream().filter(person -> (person.getUserName().equals(jTextFieldUserName.getText()) && person.getPassword().equals(jPasswordLogin.getText()) && person.getRole() == EnumRole.DOCTOR)).count() > 0) {
+            DoctorDetalsLandingPage doctorDetalsLandingPage = new DoctorDetalsLandingPage();
+            this.setVisible(false);
+            doctorDetalsLandingPage.setVisible(true);
+        }
+        else
+        {
+        JOptionPane.showMessageDialog(frame,"Username/Password is incorrect" );
+        }
+    }//GEN-LAST:event_jButtonLoginActionPerformed
+
+    private void jTextFieldUserNameKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_jTextFieldUserNameKeyReleased
+        // TODO add your handling code here:
+         String PATTERN = "^[A-Za-z0-9]{5,29}$";
+        Pattern pattern = Pattern.compile(PATTERN);
+        Matcher match = pattern.matcher(jTextFieldUserName.getText());
+        if (!match.matches()){
+            lblUserValidation.setText("Username format is incorrect");
+        }
+        else{
+            lblUserValidation.setText(null);
+        }
+    }//GEN-LAST:event_jTextFieldUserNameKeyReleased
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
@@ -97,5 +147,6 @@ public class DoctorLoginPanel extends javax.swing.JPanel {
     private javax.swing.JLabel jLabelUserName;
     private javax.swing.JPasswordField jPasswordLogin;
     private javax.swing.JTextField jTextFieldUserName;
+    private javax.swing.JLabel lblUserValidation;
     // End of variables declaration//GEN-END:variables
 }

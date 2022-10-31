@@ -6,7 +6,7 @@ package resources;
 
 /**
  *
- * @author diksharawat
+ * @authorshikhasingh
  */
 public class City {
     

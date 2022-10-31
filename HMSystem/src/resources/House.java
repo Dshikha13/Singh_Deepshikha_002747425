@@ -6,7 +6,7 @@ package resources;
 
 /**
  *
- * @author diksharawat
+ * @author shikhasingh
  */
 public class House {
     

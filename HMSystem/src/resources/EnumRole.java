@@ -10,8 +10,8 @@ package resources;
  */
 public enum EnumRole {
     SYSTEM_ADMIN,
-    //COMMUNITY_ADMIN,
-    //HOSPITAL_ADMIN,
+    COMMUNITY_ADMIN,
+    HOSPITAL_ADMIN,
     DOCTOR,
     PATIENT;
     
@@ -19,11 +19,11 @@ public enum EnumRole {
         EnumRole returnRole;
         if(role == "SYSTEM_ADMIN") {
             returnRole = EnumRole.SYSTEM_ADMIN;
-       /* } else if (role == "COMMUNITY_ADMIN") {
+        } else if (role == "COMMUNITY_ADMIN") {
             returnRole = EnumRole.COMMUNITY_ADMIN;
         } else if (role == "HOSPITAL_ADMIN") {
             returnRole = EnumRole.HOSPITAL_ADMIN;
-        } else if (role == "DOCTOR") {*/
+        } else if (role == "DOCTOR") {
             returnRole = EnumRole.DOCTOR;
         } else {
             returnRole = EnumRole.PATIENT;

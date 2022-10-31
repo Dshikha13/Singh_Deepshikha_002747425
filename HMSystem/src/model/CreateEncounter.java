@@ -4,38 +4,20 @@
  */
 package model;
 
-import javax.swing.JOptionPane;
-import javax.swing.RowFilter;
-import javax.swing.table.DefaultTableModel;
-import javax.swing.table.TableModel;
-import javax.swing.table.TableRowSorter;
 import persistence.HMData;
-import resources.Person;
-import model.Patient;
-import model.PatientDirectory;
-import resources.EnumRole;
 
 /**
  *
  * @author shikhasingh
  */
 public class CreateEncounter extends javax.swing.JPanel {
-
- Person person;
     
-    TableRowSorter<TableModel> sorter;
-    
-    DefaultTableModel personModel;
-    
-    HMData data;
-    PatientDirectory patient_dir;
-    
+    HMData data = new HMData();
+    /**
+     * Creates new form CreateEncounter
+     */
     public CreateEncounter(HMData data) {
-       this.data = data;
         initComponents();
-        showPersonTable();
-        sorter = new TableRowSorter<TableModel>(personModel);
-        jTablePerson.setRowSorter(sorter);
     }
 
     /**
@@ -47,267 +29,19 @@ public class CreateEncounter extends javax.swing.JPanel {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        jLabel1 = new javax.swing.JLabel();
-        jScrollPanePerson = new javax.swing.JScrollPane();
-        jTablePerson = new javax.swing.JTable();
-        viewnameText = new javax.swing.JTextField();
-        viewidText = new javax.swing.JTextField();
-        viewcontactText = new javax.swing.JTextField();
-        viewroleCombo = new javax.swing.JComboBox<>();
-        jButtonView = new javax.swing.JButton();
-        viewpasswordText = new javax.swing.JTextField();
-        jLabel3 = new javax.swing.JLabel();
-        jLabel2 = new javax.swing.JLabel();
-        jLabel4 = new javax.swing.JLabel();
-        jLabel5 = new javax.swing.JLabel();
-        jLabel6 = new javax.swing.JLabel();
-        jEncounterButton = new javax.swing.JButton();
-
-        jLabel1.setFont(new java.awt.Font("Helvetica Neue", 1, 18)); // NOI18N
-        jLabel1.setText("Encounter Details");
-
-        jTablePerson.setModel(new javax.swing.table.DefaultTableModel(
-            new Object [][] {
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null}
-            },
-            new String [] {
-                "Name", "UserName", "Password", "ContactNo", "Role"
-            }
-        ));
-        jTablePerson.addMouseListener(new java.awt.event.MouseAdapter() {
-            public void mouseClicked(java.awt.event.MouseEvent evt) {
-                jTablePersonMouseClicked(evt);
-            }
-        });
-        jScrollPanePerson.setViewportView(jTablePerson);
-
-        viewidText.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                viewidTextActionPerformed(evt);
-            }
-        });
-
-        viewroleCombo.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "SYSTEM_ADMIN", "COMMUNITY_ADMIN", "HOSPITAL_ADMIN", "DOCTOR", "PATIENT" }));
-        viewroleCombo.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                viewroleComboActionPerformed(evt);
-            }
-        });
-
-        jButtonView.setText("View");
-        jButtonView.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jButtonViewActionPerformed(evt);
-            }
-        });
-
-        jLabel3.setText("Name");
-
-        jLabel2.setText("UserName");
-
-        jLabel4.setText("Password");
-
-        jLabel5.setText("ContactNo");
-
-        jLabel6.setText("Role");
-
-        jEncounterButton.setText("Add Encounter");
-        jEncounterButton.addActionListener(new java.awt.event.ActionListener() {
-            public void actionPerformed(java.awt.event.ActionEvent evt) {
-                jEncounterButtonActionPerformed(evt);
-            }
-        });
-
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
         this.setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(layout.createSequentialGroup()
-                        .addContainerGap()
-                        .addComponent(jScrollPanePerson, javax.swing.GroupLayout.DEFAULT_SIZE, 701, Short.MAX_VALUE))
-                    .addGroup(layout.createSequentialGroup()
-                        .addGap(71, 71, 71)
-                        .addComponent(jLabel1)
-                        .addGap(0, 0, Short.MAX_VALUE)))
-                .addContainerGap())
-            .addGroup(layout.createSequentialGroup()
-                .addGap(34, 34, 34)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(layout.createSequentialGroup()
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(jLabel2)
-                            .addComponent(jLabel4)
-                            .addComponent(jLabel3))
-                        .addGap(37, 37, 37)
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                            .addComponent(viewidText, javax.swing.GroupLayout.PREFERRED_SIZE, 134, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(viewnameText, javax.swing.GroupLayout.PREFERRED_SIZE, 134, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(viewpasswordText, javax.swing.GroupLayout.PREFERRED_SIZE, 134, javax.swing.GroupLayout.PREFERRED_SIZE))
-                        .addGap(123, 123, 123)
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(jLabel5)
-                            .addComponent(jLabel6))
-                        .addGap(27, 27, 27)
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                            .addComponent(viewcontactText, javax.swing.GroupLayout.PREFERRED_SIZE, 159, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(viewroleCombo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                    .addGroup(layout.createSequentialGroup()
-                        .addGap(269, 269, 269)
-                        .addComponent(jButtonView)
-                        .addGap(18, 18, 18)
-                        .addComponent(jEncounterButton)))
-                .addContainerGap())
+            .addGap(0, 400, Short.MAX_VALUE)
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(layout.createSequentialGroup()
-                .addGap(18, 18, 18)
-                .addComponent(jLabel1)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jScrollPanePerson, javax.swing.GroupLayout.PREFERRED_SIZE, 71, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(18, 18, 18)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(viewnameText, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(viewcontactText, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jLabel5)
-                    .addComponent(jLabel3))
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(layout.createSequentialGroup()
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(viewidText, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jLabel2))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(viewpasswordText, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jLabel4)))
-                    .addGroup(layout.createSequentialGroup()
-                        .addGap(15, 15, 15)
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(viewroleCombo, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jLabel6))))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jButtonView)
-                    .addComponent(jEncounterButton))
-                .addContainerGap(421, Short.MAX_VALUE))
+            .addGap(0, 300, Short.MAX_VALUE)
         );
     }// </editor-fold>//GEN-END:initComponents
 
-    private void jTablePersonMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jTablePersonMouseClicked
-        // TODO add your handling code here:
-
-    }//GEN-LAST:event_jTablePersonMouseClicked
-
-    private void viewidTextActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_viewidTextActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_viewidTextActionPerformed
-
-    private void viewroleComboActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_viewroleComboActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_viewroleComboActionPerformed
-
-    private void jButtonViewActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonViewActionPerformed
-        viewnameText.setText(jTablePerson.getValueAt(jTablePerson.getSelectedRow(),0).toString());
-        viewidText.setText(jTablePerson.getValueAt(jTablePerson.getSelectedRow(),1).toString());
-        viewpasswordText.setText(jTablePerson.getValueAt(jTablePerson.getSelectedRow(),2).toString());
-        viewcontactText.setText(jTablePerson.getValueAt(jTablePerson.getSelectedRow(),3).toString());
-        viewroleCombo.setSelectedItem(jTablePerson.getValueAt(jTablePerson.getSelectedRow(),4).toString());
-
-    }//GEN-LAST:event_jButtonViewActionPerformed
-
-    private void jEncounterButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jEncounterButtonActionPerformed
-        // TODO add your handling code here:
-         boolean patientYN = false;
-        int selectedRowIndex = jTablePerson.getSelectedRow();
-        
-        if(selectedRowIndex<0){
-          JOptionPane.showMessageDialog(this, "Select the Person to book appointment");  
-        }
-        
-        DefaultTableModel model = (DefaultTableModel) jTablePerson.getModel();
-        //System.out.println(model.getValueAt(selectedRowIndex, 0));
-        Person person = (Person) model.getValueAt(selectedRowIndex , 0);
-        //System.out.println(person.getFirstname()+ person.getLastname());
-        patientYN = ifPatientExist(person.getUserName());
-
-        if(!patientYN){
-            Patient patient = new Patient();
-            patient.setPatient_name(person.getName());
-            patient.setPatient_username(person.getUserName());
-            patient.setPatient_password(person.getPassword());
-            patient.setPatient_contact(person.getContactNo().toString());
-            patient.setPatient_role(person.getRole().toString());
-            
-            patient_dir.addNewPatient(patient);
-            System.out.println(patient.getPatientid());
-            JOptionPane.showMessageDialog(this, "Appointment Confirmed ");
-        }
-        else{
-            JOptionPane.showMessageDialog(this, "Appointment Confirmed ");
-        }
-
-    }//GEN-LAST:event_jEncounterButtonActionPerformed
- private void showPersonTable(){
-        personModel = (DefaultTableModel) jTablePerson.getModel();
-        this.personModel.setRowCount(0);
-        for (Person p : data.getPersonList())
-        {
-            Object[] personRow = new Object[5];
-            personRow[0] = p;
-            personRow[1] = p.getUserName();
-            personRow[2] = p.getPassword();
-            personRow[3] = p.getContactNo();
-            personRow[4] = p.getRole();
-            personModel.addRow(personRow);
-       }
- }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton jButtonView;
-    private javax.swing.JButton jEncounterButton;
-    private javax.swing.JLabel jLabel1;
-    private javax.swing.JLabel jLabel2;
-    private javax.swing.JLabel jLabel3;
-    private javax.swing.JLabel jLabel4;
-    private javax.swing.JLabel jLabel5;
-    private javax.swing.JLabel jLabel6;
-    private javax.swing.JScrollPane jScrollPanePerson;
-    private javax.swing.JTable jTablePerson;
-    private javax.swing.JTextField viewcontactText;
-    private javax.swing.JTextField viewidText;
-    private javax.swing.JTextField viewnameText;
-    private javax.swing.JTextField viewpasswordText;
-    private javax.swing.JComboBox<String> viewroleCombo;
     // End of variables declaration//GEN-END:variables
-
-      private int getUniqueId() {
-        
-        int randomPIN = (int)(Math.random()*90000)+10000;
-        for(Patient patient : patient_dir.getPatientList()){
-            if(patient.getPatientid()== randomPIN){
-            getUniqueId();
-            }
-        }
-        return randomPIN;
-    }
-private boolean ifPatientExist(String Name) {
-        boolean exists = false;
-        for(Patient patient : patient_dir.getPatientList()){
-        if(patient.getPatient_name().equals(Name)){
-            exists = true;
-        }
-        }
-        return exists;
-    }
-
-    private Object getValueAt(EnumRole role) {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
-    }
 }

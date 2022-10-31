@@ -6,49 +6,49 @@ package resources;
 
 /**
  *
- * @author diksharawat
+ * @author shikhasingh
  */
 public class HospitalDirectory {
     
-    Hospital hospital;
+    String hospital;
     
-    City city;
+    String city;
     
-    Community community;
+    String community;
 
-    public HospitalDirectory(Hospital hospital, City city, Community community) {
+    public HospitalDirectory(String hospital, String city, String community) {
         this.hospital = hospital;
         this.city = city;
         this.community = community;
     }
 
-    public Hospital getHospital() {
+    public String getHospital() {
         return hospital;
     }
 
-    public void setHospital(Hospital hospital) {
+    public void setHospital(String hospital) {
         this.hospital = hospital;
     }
 
-    public City getCity() {
+    public String getCity() {
         return city;
     }
 
-    public void setCity(City city) {
+    public void setCity(String city) {
         this.city = city;
     }
 
-    public Community getCommunity() {
+    public String getCommunity() {
         return community;
     }
 
-    public void setCommunity(Community community) {
+    public void setCommunity(String community) {
         this.community = community;
     }
 
     @Override
     public String toString() {
-        return "Directory" + hospital.toString();
+        return "Directory " + hospital;
     }
     
     

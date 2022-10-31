@@ -12,7 +12,7 @@ import java.util.Objects;
  */
 public class Person {
     
-     String userName;
+    String userName;
     String password;
     String name;
     String contactNo;
@@ -86,8 +86,6 @@ public class Person {
     public EnumRole getRole() {
         return role;
     }
-    
-    
     
     
     

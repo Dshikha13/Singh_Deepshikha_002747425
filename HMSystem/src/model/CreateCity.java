@@ -4,16 +4,25 @@
  */
 package model;
 
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+import javax.swing.JOptionPane;
+import persistence.HMData;
+import resources.City;
+
 /**
  *
  * @author shikhasingh
  */
 public class CreateCity extends javax.swing.JPanel {
+    
+    HMData data;
 
     /**
      * Creates new form CreateCity
      */
-    public CreateCity() {
+    public CreateCity(HMData data) {
+        this.data = data;
         initComponents();
     }
 
@@ -26,19 +35,183 @@ public class CreateCity extends javax.swing.JPanel {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        jLabel1 = new javax.swing.JLabel();
+        jLabelName = new javax.swing.JLabel();
+        jTextFieldName = new javax.swing.JTextField();
+        jLabelState = new javax.swing.JLabel();
+        jTextFieldState = new javax.swing.JTextField();
+        jLabelCountry = new javax.swing.JLabel();
+        jTextFieldCountry = new javax.swing.JTextField();
+        jButtonCreateCity = new javax.swing.JButton();
+        lblName = new javax.swing.JLabel();
+        lblState = new javax.swing.JLabel();
+        lblCountry = new javax.swing.JLabel();
+
+        jLabel1.setFont(new java.awt.Font("Helvetica Neue", 3, 13)); // NOI18N
+        jLabel1.setText("CITY");
+
+        jLabelName.setText("Name");
+
+        jTextFieldName.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyReleased(java.awt.event.KeyEvent evt) {
+                jTextFieldNameKeyReleased(evt);
+            }
+        });
+
+        jLabelState.setText("State");
+
+        jTextFieldState.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyReleased(java.awt.event.KeyEvent evt) {
+                jTextFieldStateKeyReleased(evt);
+            }
+        });
+
+        jLabelCountry.setText("Country");
+
+        jTextFieldCountry.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyReleased(java.awt.event.KeyEvent evt) {
+                jTextFieldCountryKeyReleased(evt);
+            }
+            public void keyTyped(java.awt.event.KeyEvent evt) {
+                jTextFieldCountryKeyTyped(evt);
+            }
+        });
+
+        jButtonCreateCity.setText("Create");
+        jButtonCreateCity.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButtonCreateCityActionPerformed(evt);
+            }
+        });
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
         this.setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 400, Short.MAX_VALUE)
+            .addGroup(layout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 119, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addGroup(layout.createSequentialGroup()
+                        .addGap(6, 6, 6)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(jButtonCreateCity)
+                            .addGroup(layout.createSequentialGroup()
+                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                                    .addGroup(layout.createSequentialGroup()
+                                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                            .addComponent(jLabelName)
+                                            .addComponent(jLabelState))
+                                        .addGap(29, 29, 29)
+                                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                                            .addComponent(jTextFieldName, javax.swing.GroupLayout.DEFAULT_SIZE, 88, Short.MAX_VALUE)
+                                            .addComponent(jTextFieldState)))
+                                    .addGroup(layout.createSequentialGroup()
+                                        .addComponent(jLabelCountry)
+                                        .addGap(18, 18, 18)
+                                        .addComponent(jTextFieldCountry)))
+                                .addGap(18, 18, 18)
+                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                    .addComponent(lblName, javax.swing.GroupLayout.PREFERRED_SIZE, 195, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(lblState, javax.swing.GroupLayout.PREFERRED_SIZE, 222, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                    .addComponent(lblCountry, javax.swing.GroupLayout.PREFERRED_SIZE, 248, javax.swing.GroupLayout.PREFERRED_SIZE))))))
+                .addContainerGap(116, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 300, Short.MAX_VALUE)
+            .addGroup(layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(jLabel1)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabelName)
+                    .addComponent(jTextFieldName, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(lblName, javax.swing.GroupLayout.PREFERRED_SIZE, 23, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(9, 9, 9)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(lblState, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 20, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                        .addComponent(jLabelState)
+                        .addComponent(jTextFieldState, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jTextFieldCountry, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabelCountry)
+                    .addComponent(lblCountry, javax.swing.GroupLayout.PREFERRED_SIZE, 23, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                .addComponent(jButtonCreateCity)
+                .addContainerGap(182, Short.MAX_VALUE))
         );
     }// </editor-fold>//GEN-END:initComponents
 
+    private void jButtonCreateCityActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonCreateCityActionPerformed
+        String name = jTextFieldName.getText();
+        String state = jTextFieldState.getText();
+        String country = jTextFieldCountry.getText();
+        City newCity = new City(name, state, country);
+        data.addCity(newCity);
+        JOptionPane.showMessageDialog(this, "City Added" );
+        jTextFieldName.setText("");
+        jTextFieldState.setText("");
+        jTextFieldCountry.setText("");
+    }//GEN-LAST:event_jButtonCreateCityActionPerformed
+
+    private void jTextFieldNameKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_jTextFieldNameKeyReleased
+        // TODO add your handling code here:
+        String PATTERN = "^[A-Za-z]{2,29}$";
+        Pattern pattern = Pattern.compile(PATTERN);
+        Matcher match = pattern.matcher(jTextFieldName.getText());
+        if (!match.matches()){
+            lblName.setText("Please enter valid City Name");
+        }
+        else{
+            lblName.setText(null);
+        }
+        
+    }//GEN-LAST:event_jTextFieldNameKeyReleased
+
+    private void jTextFieldStateKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_jTextFieldStateKeyReleased
+        // TODO add your handling code here:
+        String PATTERN = "^[A-Za-z]{2,29}$";
+        Pattern pattern = Pattern.compile(PATTERN);
+        Matcher match = pattern.matcher(jTextFieldState.getText());
+        if (!match.matches()){
+            lblState.setText("Please enter valid State");
+        }
+        else{
+            lblState.setText(null);
+        }
+    }//GEN-LAST:event_jTextFieldStateKeyReleased
+
+    private void jTextFieldCountryKeyTyped(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_jTextFieldCountryKeyTyped
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jTextFieldCountryKeyTyped
+
+    private void jTextFieldCountryKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_jTextFieldCountryKeyReleased
+        // TODO add your handling code here:
+        String PATTERN = "^[A-Za-z]{2,29}$";
+        Pattern pattern = Pattern.compile(PATTERN);
+        Matcher match = pattern.matcher(jTextFieldCountry.getText());
+        if (!match.matches()){
+            lblCountry.setText("Please enter valid Country");
+        }
+        else{
+            lblCountry.setText(null);
+        }
+    }//GEN-LAST:event_jTextFieldCountryKeyReleased
+
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton jButtonCreateCity;
+    private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel jLabelCountry;
+    private javax.swing.JLabel jLabelName;
+    private javax.swing.JLabel jLabelState;
+    private javax.swing.JTextField jTextFieldCountry;
+    private javax.swing.JTextField jTextFieldName;
+    private javax.swing.JTextField jTextFieldState;
+    private javax.swing.JLabel lblCountry;
+    private javax.swing.JLabel lblName;
+    private javax.swing.JLabel lblState;
     // End of variables declaration//GEN-END:variables
 }

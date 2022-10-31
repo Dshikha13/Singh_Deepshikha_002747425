@@ -4,16 +4,20 @@
  */
 package model;
 
+import persistence.HMData;
+
 /**
  *
  * @author shikhasingh
  */
 public class ReadEncounter extends javax.swing.JPanel {
-
+    
+    HMData data;
     /**
      * Creates new form ReadEncounter
      */
-    public ReadEncounter() {
+    public ReadEncounter(HMData data ) {
+        this.data = data;
         initComponents();
     }
 
