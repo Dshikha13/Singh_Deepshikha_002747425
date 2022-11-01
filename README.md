@@ -28,3 +28,13 @@ IDE : Java NetBeans
 
 Assignment 2 :
 Created Hospital Management System for Admins, Doctor, Patient, Community.
+
+Hospital Management System consists of 5 panels : System Admin, Community Admin, Hospital Admin, Doctor and Patient. 
+System Admin is responsible for CRUD Operations of all the other 2 panels. System Admin logs into the system and creates Person and his credentials. 
+Person could be any admin, doctor and patient. 
+Community Admin is responsible for adding City, Community Details and Houses in the System for Hospitals. 
+Hospital Admin logs in and creates Hospitals to hospital directory for a particular city, links hospital to a community, and manages Patients, doctors and encounters. 
+When Patient logs in, and then searches for hospitals and doctors available nearby. 
+Doctor is responsible for managing vital signs of the patients. Patient can also view his encounter with a doctor.
+
+![HMSystem_SequqnceDiagram](https://user-images.githubusercontent.com/114254713/199155321-f03535dc-dc04-4ecb-a1f2-a60e5fd268b2.jpeg)
