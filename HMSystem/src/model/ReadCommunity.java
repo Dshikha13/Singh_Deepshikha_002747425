@@ -44,7 +44,7 @@ public class ReadCommunity extends javax.swing.JPanel {
             Object[] houseRow = new Object[5];
             houseRow[0] = c;
             houseRow[1] = c.getEstablishedOn();
-            houseRow[2] = c.getMotto();
+           // houseRow[2] = c.getMotto();
             communityModel.addRow(houseRow);
        }
     }
@@ -200,7 +200,7 @@ public class ReadCommunity extends javax.swing.JPanel {
         String name = jTextFieldName.getText();
         String esdOn = jTextFieldEstOn.getText();
         String motto = jTextFieldMotto.getText();
-        Community updatedCommunity = new Community(name,esdOn,motto);
+        Community updatedCommunity = new Community(name,esdOn);
         data.updateCommunity(selectedRow,updatedCommunity);
         showCommunityTable();
     }//GEN-LAST:event_jButtonUpdateActionPerformed

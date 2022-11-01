@@ -31,22 +31,11 @@ public class ReadHospital extends javax.swing.JPanel {
     public ReadHospital(HMData data) {
         this.data = data;
         initComponents();
-        showHospitalTable();
+        showTableHospital();
         sorter = new TableRowSorter<TableModel>(hospitalModel);
         jTableHospital.setRowSorter(sorter);
     }
     
-    private void showHospitalTable(){
-        hospitalModel = (DefaultTableModel) jTableHospital.getModel();
-        this.hospitalModel.setRowCount(0);
-        for (Hospital h : data.getHospitalList())
-        {
-            Object[] hospitalRow = new Object[5];
-            hospitalRow[0] = h;
-            hospitalRow[1] = h.getBedCount();
-            hospitalModel.addRow(hospitalRow);
-       }
-    }
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -68,16 +57,19 @@ public class ReadHospital extends javax.swing.JPanel {
         jButtonUpdate = new javax.swing.JButton();
         jButtonDelete = new javax.swing.JButton();
         lblName = new javax.swing.JLabel();
+        bedcountValidation = new javax.swing.JLabel();
+        jLabelBedCount1 = new javax.swing.JLabel();
+        jTextFieldCommunity = new javax.swing.JTextField();
 
         jTableHospital.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
-                {null, null},
-                {null, null},
-                {null, null},
-                {null, null}
+                {null, null, null},
+                {null, null, null},
+                {null, null, null},
+                {null, null, null}
             },
             new String [] {
-                "Name", "Bed Count"
+                "Name", "City", "Community"
             }
         ));
         jScrollPane1.setViewportView(jTableHospital);
@@ -86,7 +78,7 @@ public class ReadHospital extends javax.swing.JPanel {
 
         jLabelName.setText("Name");
 
-        jLabelBedCount.setText("Bed Count");
+        jLabelBedCount.setText("City");
 
         jTextFieldName.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
@@ -121,34 +113,47 @@ public class ReadHospital extends javax.swing.JPanel {
             }
         });
 
+        jLabelBedCount1.setText("Community");
+
+        jTextFieldCommunity.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyReleased(java.awt.event.KeyEvent evt) {
+                jTextFieldCommunityKeyReleased(evt);
+            }
+        });
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
         this.setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 793, Short.MAX_VALUE)
+            .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 758, Short.MAX_VALUE)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
                 .addContainerGap()
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(layout.createSequentialGroup()
-                        .addComponent(jLabel1)
-                        .addContainerGap(739, Short.MAX_VALUE))
+                    .addComponent(jLabel1)
                     .addGroup(layout.createSequentialGroup()
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(jLabelBedCount)
-                            .addComponent(jLabelName))
+                            .addComponent(jLabelName)
+                            .addComponent(jLabelBedCount1))
                         .addGap(18, 18, 18)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                            .addComponent(jTextFieldCommunity)
                             .addComponent(jTextFieldName, javax.swing.GroupLayout.DEFAULT_SIZE, 80, Short.MAX_VALUE)
                             .addComponent(jTextFieldBedCount))
-                        .addGap(18, 18, 18)
-                        .addComponent(lblName, javax.swing.GroupLayout.PREFERRED_SIZE, 285, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 87, Short.MAX_VALUE)
+                        .addGap(45, 45, 45)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING, false)
                             .addComponent(jButtonUpdate)
                             .addComponent(jButtonDelete)
                             .addComponent(jButtonView))
-                        .addGap(168, 168, 168))))
+                        .addGap(91, 91, 91)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(lblName, javax.swing.GroupLayout.PREFERRED_SIZE, 285, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(bedcountValidation, javax.swing.GroupLayout.PREFERRED_SIZE, 171, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
+
+        layout.linkSize(javax.swing.SwingConstants.HORIZONTAL, new java.awt.Component[] {jButtonDelete, jButtonUpdate, jButtonView});
+
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
@@ -163,31 +168,42 @@ public class ReadHospital extends javax.swing.JPanel {
                             .addComponent(jTextFieldName, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(lblName, javax.swing.GroupLayout.PREFERRED_SIZE, 20, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(bedcountValidation, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 21, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                                .addComponent(jLabelBedCount)
+                                .addComponent(jTextFieldBedCount, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(jLabelBedCount)
-                            .addComponent(jTextFieldBedCount, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                            .addComponent(jLabelBedCount1)
+                            .addComponent(jTextFieldCommunity, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
                     .addGroup(layout.createSequentialGroup()
                         .addComponent(jButtonView)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                         .addComponent(jButtonUpdate)
-                        .addGap(18, 18, 18)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                         .addComponent(jButtonDelete)))
-                .addContainerGap(181, Short.MAX_VALUE))
+                .addContainerGap(501, Short.MAX_VALUE))
         );
+
+        layout.linkSize(javax.swing.SwingConstants.VERTICAL, new java.awt.Component[] {jButtonDelete, jButtonUpdate, jButtonView});
+
     }// </editor-fold>//GEN-END:initComponents
 
     private void jButtonViewActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonViewActionPerformed
         jTextFieldName.setText(jTableHospital.getValueAt(jTableHospital.getSelectedRow(),0).toString());
         jTextFieldBedCount.setText(jTableHospital.getValueAt(jTableHospital.getSelectedRow(),1).toString());
+        jTextFieldCommunity.setText(jTableHospital.getValueAt(jTableHospital.getSelectedRow(),2).toString());
     }//GEN-LAST:event_jButtonViewActionPerformed
 
     private void jButtonUpdateActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonUpdateActionPerformed
         int selectedRow = jTableHospital.getSelectedRow();
         String name = jTextFieldName.getText();
-        String bedCount = jTextFieldBedCount.getText();
-        Hospital updatedHospital = new Hospital(name,bedCount);
+        String city = jTextFieldBedCount.getText();
+        String community = jTextFieldCommunity.getText();
+        Hospital updatedHospital = new Hospital(name,city,community);
         data.updateHospital(selectedRow,updatedHospital);
-        showHospitalTable();
+        showTableHospital();
     }//GEN-LAST:event_jButtonUpdateActionPerformed
 
     private void jButtonDeleteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonDeleteActionPerformed
@@ -195,7 +211,7 @@ public class ReadHospital extends javax.swing.JPanel {
         Hospital selectedHospital = (Hospital)model.getValueAt(jTableHospital.getSelectedRow() , 0);
         data.deleteHospital(selectedHospital);
         JOptionPane.showMessageDialog(this, "Entry Deleted" );
-        showHospitalTable();
+        showTableHospital();
     }//GEN-LAST:event_jButtonDeleteActionPerformed
 
     private void jTextFieldNameKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_jTextFieldNameKeyReleased
@@ -213,20 +229,46 @@ public class ReadHospital extends javax.swing.JPanel {
 
     private void jTextFieldBedCountKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_jTextFieldBedCountKeyReleased
         // TODO add your handling code here:
-        
+        String PATTERN = "^[0-9]$";
+        Pattern pattern = Pattern.compile(PATTERN);
+        Matcher match = pattern.matcher(jTextFieldBedCount.getText());
+        if (!match.matches()){
+            bedcountValidation.setText("Username format is incorrect");
+        }
+        else{
+            bedcountValidation.setText(null);
+        }
     }//GEN-LAST:event_jTextFieldBedCountKeyReleased
 
+    private void jTextFieldCommunityKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_jTextFieldCommunityKeyReleased
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jTextFieldCommunityKeyReleased
+    private void showTableHospital(){
+        hospitalModel = (DefaultTableModel) jTableHospital.getModel();
+        this.hospitalModel.setRowCount(0);
+        for (Hospital h : data.getHospitalList())
+        {
+            Object[] hospitalRow = new Object[5];
+            hospitalRow[0] = h;
+            hospitalRow[1] = h.getcity();
+            hospitalRow[2] = h.getCommunity();
+            hospitalModel.addRow(hospitalRow);
+       }
+    }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JLabel bedcountValidation;
     private javax.swing.JButton jButtonDelete;
     private javax.swing.JButton jButtonUpdate;
     private javax.swing.JButton jButtonView;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabelBedCount;
+    private javax.swing.JLabel jLabelBedCount1;
     private javax.swing.JLabel jLabelName;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JTable jTableHospital;
     private javax.swing.JTextField jTextFieldBedCount;
+    private javax.swing.JTextField jTextFieldCommunity;
     private javax.swing.JTextField jTextFieldName;
     private javax.swing.JLabel lblName;
     // End of variables declaration//GEN-END:variables

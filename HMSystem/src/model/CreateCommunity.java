@@ -37,10 +37,8 @@ public class CreateCommunity extends javax.swing.JPanel {
         jLabel1 = new javax.swing.JLabel();
         jLabel2 = new javax.swing.JLabel();
         jLabel3 = new javax.swing.JLabel();
-        jLabel4 = new javax.swing.JLabel();
         jTextFieldName = new javax.swing.JTextField();
         jTextFieldEstd = new javax.swing.JTextField();
-        jTextFieldMotto = new javax.swing.JTextField();
         jButtonCreate = new javax.swing.JButton();
         lblName = new javax.swing.JLabel();
 
@@ -49,8 +47,6 @@ public class CreateCommunity extends javax.swing.JPanel {
         jLabel2.setText("Name");
 
         jLabel3.setText("Estd.");
-
-        jLabel4.setText("Motto");
 
         jTextFieldName.addKeyListener(new java.awt.event.KeyAdapter() {
             public void keyReleased(java.awt.event.KeyEvent evt) {
@@ -71,22 +67,18 @@ public class CreateCommunity extends javax.swing.JPanel {
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addContainerGap()
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addComponent(jLabel1)
                     .addGroup(layout.createSequentialGroup()
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(jLabel2)
                             .addComponent(jLabel3))
                         .addGap(18, 18, 18)
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                            .addComponent(jTextFieldName)
-                            .addComponent(jTextFieldEstd, javax.swing.GroupLayout.DEFAULT_SIZE, 100, Short.MAX_VALUE)))
-                    .addGroup(layout.createSequentialGroup()
-                        .addComponent(jLabel4)
-                        .addGap(18, 18, 18)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(jButtonCreate)
-                            .addComponent(jTextFieldMotto, javax.swing.GroupLayout.DEFAULT_SIZE, 102, Short.MAX_VALUE))))
+                            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                                .addComponent(jTextFieldName)
+                                .addComponent(jTextFieldEstd, javax.swing.GroupLayout.DEFAULT_SIZE, 100, Short.MAX_VALUE)))))
                 .addGap(49, 49, 49)
                 .addComponent(lblName, javax.swing.GroupLayout.PREFERRED_SIZE, 305, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(244, Short.MAX_VALUE))
@@ -106,25 +98,21 @@ public class CreateCommunity extends javax.swing.JPanel {
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel3)
                     .addComponent(jTextFieldEstd, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(18, 18, 18)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel4)
-                    .addComponent(jTextFieldMotto, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addGap(18, 18, 18)
+                .addGap(34, 34, 34)
                 .addComponent(jButtonCreate)
-                .addContainerGap(270, Short.MAX_VALUE))
+                .addContainerGap(293, Short.MAX_VALUE))
         );
     }// </editor-fold>//GEN-END:initComponents
 
     private void jButtonCreateActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonCreateActionPerformed
         String name = jTextFieldName.getText();
         String estd = jTextFieldEstd.getText();
-        String motto = jTextFieldMotto.getText();
-        Community newCommunity = new Community(name, estd, motto);
+        //String motto = jTextFieldMotto.getText();
+        Community newCommunity = new Community(name, estd);
         data.addCommunity(newCommunity);
                 jTextFieldName.setText("");
         jTextFieldEstd.setText("");
-        jTextFieldMotto.setText("");
+        //jTextFieldMotto.setText("");
         JOptionPane.showMessageDialog(this, "Community Added");
 
     }//GEN-LAST:event_jButtonCreateActionPerformed
@@ -148,9 +136,7 @@ public class CreateCommunity extends javax.swing.JPanel {
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
-    private javax.swing.JLabel jLabel4;
     private javax.swing.JTextField jTextFieldEstd;
-    private javax.swing.JTextField jTextFieldMotto;
     private javax.swing.JTextField jTextFieldName;
     private javax.swing.JLabel lblName;
     // End of variables declaration//GEN-END:variables

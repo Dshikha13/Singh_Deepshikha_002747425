@@ -48,7 +48,7 @@ public class HospitalDirectory {
 
     @Override
     public String toString() {
-        return "Directory " + hospital;
+        return hospital;
     }
     
     

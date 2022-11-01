@@ -14,12 +14,12 @@ public class Community {
     
     String establishedOn;
     
-    String motto;
+   // String motto;
 
-    public Community(String name, String establishedOn, String motto) {
+    public Community(String name, String establishedOn) {
         this.name = name;
         this.establishedOn = establishedOn;
-        this.motto = motto;
+      //  this.motto = motto;
     }
 
     public String getName() {
@@ -38,13 +38,13 @@ public class Community {
         this.establishedOn = establishedOn;
     }
 
-    public String getMotto() {
+   /* public String getMotto() {
         return motto;
     }
 
     public void setMotto(String motto) {
         this.motto = motto;
-    }
+    }*/
 
     @Override
     public String toString() {

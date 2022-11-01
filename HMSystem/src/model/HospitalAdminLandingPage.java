@@ -6,6 +6,7 @@ package model;
 
 import persistence.HMData;
 import model.CreateDoctor;
+import model.DoctorDirectory;
 /**
  *
  * @author shikhasingh
@@ -47,7 +48,7 @@ public class HospitalAdminLandingPage extends javax.swing.JFrame {
 
         jLabel3.setText("Component");
 
-        jComboBoxComponent.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Select", "Hospital Directory", "Doctor", "Patient", "Encounters" }));
+        jComboBoxComponent.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Select", "Hospital", "Hospital Directory", "Doctor", "Patient", "Encounters" }));
 
         jButtonOkay.setText("OK");
         jButtonOkay.addActionListener(new java.awt.event.ActionListener() {
@@ -129,24 +130,27 @@ public class HospitalAdminLandingPage extends javax.swing.JFrame {
         switch (jComboBoxOperation.getSelectedIndex()) {
             case 1:
                 if(jComboBoxComponent.getSelectedIndex() == 1) {
-                    CreateHospitalDirectory createHospitalDirectory = new CreateHospitalDirectory(data);
-                    jSplitPane1.setRightComponent(createHospitalDirectory);
+                    CreateHospital createHospital = new CreateHospital(data);
+                    jSplitPane1.setRightComponent(createHospital);
                 } else if (jComboBoxComponent.getSelectedIndex() == 2){
-                   // jSplitPane1.setRightComponent(CreateDoctor);
+                   CreateHospitalDirectory createHospitalDirectory = new CreateHospitalDirectory(data);
+                    jSplitPane1.setRightComponent(createHospitalDirectory);
                 } else if (jComboBoxComponent.getSelectedIndex() == 3){
-                    //Patient
+                   DoctorDirectory doctorDirectory = new DoctorDirectory(data);
+                    jSplitPane1.setRightComponent(doctorDirectory);
                 } else {
                     //Encounter
                 }
                 break;
             case 2 :
                 if(jComboBoxComponent.getSelectedIndex() == 1) {
-                    ReadHospitalDirectory readHospitalDirectory = new ReadHospitalDirectory(data);
+                    ReadHospital readHospitalDirectory = new ReadHospital(data);
                     jSplitPane1.setRightComponent(readHospitalDirectory);
                 } else if (jComboBoxComponent.getSelectedIndex() == 2){
-                    // Read doctor
+                    ReadHospitalDirectory readHospitalDirectory = new ReadHospitalDirectory(data);
+                    jSplitPane1.setRightComponent(readHospitalDirectory);
                 } else if (jComboBoxComponent.getSelectedIndex() == 3){
-                    //Read Patient
+                    //jSplitPane1.setRightComponent(readDoctorDirectory);
                 } else {
                     // Read Encounter
                 }

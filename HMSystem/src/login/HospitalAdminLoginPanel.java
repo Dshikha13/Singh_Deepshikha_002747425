@@ -64,7 +64,7 @@ public class HospitalAdminLoginPanel extends javax.swing.JPanel {
         });
 
         jLabelDoctorAdminLogin.setFont(new java.awt.Font("Helvetica Neue", 1, 14)); // NOI18N
-        jLabelDoctorAdminLogin.setText("Doctor Admin Login");
+        jLabelDoctorAdminLogin.setText("Hospital Admin Login");
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
         this.setLayout(layout);

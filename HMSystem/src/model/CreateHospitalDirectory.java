@@ -63,6 +63,7 @@ public class CreateHospitalDirectory extends javax.swing.JPanel {
             cityRow[0] = c;
             cityModel.addRow(cityRow);
        }
+        
     }
     
     private void showCommunityTable(){

@@ -29,15 +29,19 @@
                       <EmptySpace type="separate" max="-2" attributes="0"/>
                       <Group type="103" groupAlignment="0" attributes="0">
                           <Component id="jButtonCreateHouse" min="-2" max="-2" attributes="0"/>
-                          <Group type="103" groupAlignment="0" max="-2" attributes="0">
-                              <Component id="jTextFieldAptNo" alignment="0" pref="104" max="32767" attributes="0"/>
-                              <Component id="jTextFieldStreet" alignment="0" max="32767" attributes="0"/>
-                              <Component id="jTextFieldZip" alignment="0" max="32767" attributes="0"/>
+                          <Group type="102" attributes="0">
+                              <Group type="103" groupAlignment="0" max="-2" attributes="0">
+                                  <Component id="jTextFieldAptNo" alignment="0" pref="104" max="32767" attributes="0"/>
+                                  <Component id="jTextFieldStreet" alignment="0" max="32767" attributes="0"/>
+                                  <Component id="zipText" alignment="0" max="32767" attributes="0"/>
+                              </Group>
+                              <EmptySpace type="separate" max="-2" attributes="0"/>
+                              <Component id="lblZip" min="-2" pref="128" max="-2" attributes="0"/>
                           </Group>
                       </Group>
                   </Group>
               </Group>
-              <EmptySpace pref="232" max="32767" attributes="0"/>
+              <EmptySpace pref="86" max="32767" attributes="0"/>
           </Group>
       </Group>
     </DimensionLayout>
@@ -59,7 +63,8 @@
               <EmptySpace type="separate" max="-2" attributes="0"/>
               <Group type="103" groupAlignment="3" attributes="0">
                   <Component id="jLabelZIp" alignment="3" min="-2" pref="11" max="-2" attributes="0"/>
-                  <Component id="jTextFieldZip" alignment="3" min="-2" max="-2" attributes="0"/>
+                  <Component id="zipText" alignment="3" min="-2" max="-2" attributes="0"/>
+                  <Component id="lblZip" alignment="1" min="-2" pref="21" max="-2" attributes="0"/>
               </Group>
               <EmptySpace type="separate" max="-2" attributes="0"/>
               <Component id="jButtonCreateHouse" min="-2" max="-2" attributes="0"/>
@@ -93,7 +98,10 @@
     </Component>
     <Component class="javax.swing.JTextField" name="jTextFieldStreet">
     </Component>
-    <Component class="javax.swing.JTextField" name="jTextFieldZip">
+    <Component class="javax.swing.JTextField" name="zipText">
+      <Events>
+        <EventHandler event="keyReleased" listener="java.awt.event.KeyListener" parameters="java.awt.event.KeyEvent" handler="zipTextKeyReleased"/>
+      </Events>
     </Component>
     <Component class="javax.swing.JButton" name="jButtonCreateHouse">
       <Properties>
@@ -102,6 +110,8 @@
       <Events>
         <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="jButtonCreateHouseActionPerformed"/>
       </Events>
+    </Component>
+    <Component class="javax.swing.JLabel" name="lblZip">
     </Component>
   </SubComponents>
 </Form>

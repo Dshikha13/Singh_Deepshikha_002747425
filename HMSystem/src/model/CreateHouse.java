@@ -4,6 +4,8 @@
  */
 package model;
 
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 import javax.swing.JOptionPane;
 import persistence.HMData;
 import resources.House;
@@ -39,8 +41,9 @@ public class CreateHouse extends javax.swing.JPanel {
         jLabelZIp = new javax.swing.JLabel();
         jTextFieldAptNo = new javax.swing.JTextField();
         jTextFieldStreet = new javax.swing.JTextField();
-        jTextFieldZip = new javax.swing.JTextField();
+        zipText = new javax.swing.JTextField();
         jButtonCreateHouse = new javax.swing.JButton();
+        lblZip = new javax.swing.JLabel();
 
         jLabelHouse.setText("House");
 
@@ -49,6 +52,12 @@ public class CreateHouse extends javax.swing.JPanel {
         jLabelStreet.setText("Street");
 
         jLabelZIp.setText("Zip");
+
+        zipText.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyReleased(java.awt.event.KeyEvent evt) {
+                zipTextKeyReleased(evt);
+            }
+        });
 
         jButtonCreateHouse.setText("Create");
         jButtonCreateHouse.addActionListener(new java.awt.event.ActionListener() {
@@ -73,11 +82,14 @@ public class CreateHouse extends javax.swing.JPanel {
                         .addGap(18, 18, 18)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(jButtonCreateHouse)
-                            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                                .addComponent(jTextFieldAptNo, javax.swing.GroupLayout.DEFAULT_SIZE, 104, Short.MAX_VALUE)
-                                .addComponent(jTextFieldStreet)
-                                .addComponent(jTextFieldZip)))))
-                .addContainerGap(232, Short.MAX_VALUE))
+                            .addGroup(layout.createSequentialGroup()
+                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                                    .addComponent(jTextFieldAptNo, javax.swing.GroupLayout.DEFAULT_SIZE, 104, Short.MAX_VALUE)
+                                    .addComponent(jTextFieldStreet)
+                                    .addComponent(zipText))
+                                .addGap(18, 18, 18)
+                                .addComponent(lblZip, javax.swing.GroupLayout.PREFERRED_SIZE, 128, javax.swing.GroupLayout.PREFERRED_SIZE)))))
+                .addContainerGap(86, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -95,7 +107,8 @@ public class CreateHouse extends javax.swing.JPanel {
                 .addGap(18, 18, 18)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabelZIp, javax.swing.GroupLayout.PREFERRED_SIZE, 11, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(jTextFieldZip, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(zipText, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(lblZip, javax.swing.GroupLayout.PREFERRED_SIZE, 21, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(18, 18, 18)
                 .addComponent(jButtonCreateHouse)
                 .addContainerGap(111, Short.MAX_VALUE))
@@ -105,14 +118,28 @@ public class CreateHouse extends javax.swing.JPanel {
     private void jButtonCreateHouseActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButtonCreateHouseActionPerformed
         String aptNo = jTextFieldAptNo.getText();
         String street = jTextFieldStreet.getText();
-        String zipCode = jTextFieldZip.getText();
+        String zipCode = zipText.getText();
         House house = new House(aptNo, street, zipCode);
         data.addHouse(house);
         JOptionPane.showMessageDialog(this, "House Added" );
         jTextFieldAptNo.setText("");
         jTextFieldStreet.setText("");
-        jTextFieldZip.setText("");
+        zipText.setText("");
+        
     }//GEN-LAST:event_jButtonCreateHouseActionPerformed
+
+    private void zipTextKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_zipTextKeyReleased
+        // TODO add your handling code here:
+        String PATTERN = "^[0-9]$";
+        Pattern pattern = Pattern.compile(PATTERN);
+        Matcher match = pattern.matcher(zipText.getText());
+        if (!match.matches()){
+            lblZip.setText("Username format is incorrect");
+        }
+        else{
+            lblZip.setText(null);
+        }
+    }//GEN-LAST:event_zipTextKeyReleased
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
@@ -123,6 +150,7 @@ public class CreateHouse extends javax.swing.JPanel {
     private javax.swing.JLabel jLabelZIp;
     private javax.swing.JTextField jTextFieldAptNo;
     private javax.swing.JTextField jTextFieldStreet;
-    private javax.swing.JTextField jTextFieldZip;
+    private javax.swing.JLabel lblZip;
+    private javax.swing.JTextField zipText;
     // End of variables declaration//GEN-END:variables
 }

@@ -10,11 +10,12 @@ package resources;
  */
 public class Hospital {
     String name;
-    String bedCount;
+    String city;
+    String community;
     
-    public Hospital(String name, String bedCount) {
+    public Hospital(String name, String city, String community) {
         this.name = name;
-        this.bedCount = bedCount;
+        this.city = city;
     }
 
     public String getName() {
@@ -25,12 +26,20 @@ public class Hospital {
         this.name = name;
     }
 
-    public String getBedCount() {
-        return bedCount;
+    public String getcity() {
+        return city;
     }
 
-    public void setBedCount(String bedCount) {
-        this.bedCount = bedCount;
+    public void setcity(String city) {
+        this.city = city;
+    }
+
+    public String getCommunity() {
+        return community;
+    }
+
+    public void setCommunity(String community) {
+        this.community = community;
     }
 
     @Override

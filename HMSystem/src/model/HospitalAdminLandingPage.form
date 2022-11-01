@@ -105,12 +105,13 @@
             <Component class="javax.swing.JComboBox" name="jComboBoxComponent">
               <Properties>
                 <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
-                  <StringArray count="5">
+                  <StringArray count="6">
                     <StringItem index="0" value="Select"/>
-                    <StringItem index="1" value="Hospital Directory"/>
-                    <StringItem index="2" value="Doctor"/>
-                    <StringItem index="3" value="Patient"/>
-                    <StringItem index="4" value="Encounters"/>
+                    <StringItem index="1" value="Hospital"/>
+                    <StringItem index="2" value="Hospital Directory"/>
+                    <StringItem index="3" value="Doctor"/>
+                    <StringItem index="4" value="Patient"/>
+                    <StringItem index="5" value="Encounters"/>
                   </StringArray>
                 </Property>
               </Properties>

@@ -60,12 +60,12 @@ public class HMData {
         // Added Sample House
         this.houseList.add(new House("Apt 2","11 Scottfield Rd","02134"));
         this.houseList.add(new House("Apt 3","11 Scottfield Rd","02134"));
-        // Added Sample Community
-        this.communityList.add(new Community("Hindu", "1800", "Live and Let Live"));
-        this.communityList.add(new Community("Test", "2022", "GG"));
+         //Added Sample Community
+        this.communityList.add(new Community("Hindu", "1800"));
+        this.communityList.add(new Community("Test", "2022"));
         // Added Sample Hospital
-        this.hospitalList.add(new Hospital("Fortis","100"));
-        this.hospitalList.add(new Hospital("WockHard","100"));
+        this.hospitalList.add(new Hospital("Fortis","100","Fenway"));
+        this.hospitalList.add(new Hospital("WockHard","100","Jamaica"));
         //Added Sample DoctorDetails
      //   this.doctorList.add(new Doctor("Derik","Neuro","Boston"));
     }
